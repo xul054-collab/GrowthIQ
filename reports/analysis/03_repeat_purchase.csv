@@ -1,0 +1,15 @@
+section,bucket,n,value
+days_to_second_order,0: same day,254,0.01
+days_to_second_order,1: 1-7 days,58,3.92
+days_to_second_order,2: 8-30 days,95,16.04
+days_to_second_order,3: 31+ days,33,38.52
+orders_per_buyer,1,3273,232220.0
+orders_per_buyer,2,302,43100.0
+orders_per_buyer,3,77,15182.0
+orders_per_buyer,4,22,5022.0
+orders_per_buyer,5+,39,13306.0
+overall,buyers / repeat rate,3713,0.1185
+overall,repeat buyers / revenue share,440,0.2481
+repeat_rate_by_first_order_month,2020-11,1113,0.15
+repeat_rate_by_first_order_month,2020-12,1828,0.128
+repeat_rate_by_first_order_month,2021-01,772,0.0505

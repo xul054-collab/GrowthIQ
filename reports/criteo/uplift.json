@@ -1,0 +1,487 @@
+{
+  "split_rows": {
+    "train": 838776,
+    "valid": 279592,
+    "test": 279592
+  },
+  "visit": {
+    "chosen_on_validation": "S-learner",
+    "scores": [
+      {
+        "model": "Random",
+        "qini_coef": 0.0014660707687802494,
+        "uplift_auc": 0.0005728003286434604,
+        "uplift_at_30pct": 0.010594844408925962,
+        "split": "valid",
+        "qini_ci95_bootstrap": NaN
+      },
+      {
+        "model": "S-learner",
+        "qini_coef": 0.0735602484735905,
+        "uplift_auc": 0.028860684828744595,
+        "uplift_at_30pct": 0.027061782166566795,
+        "split": "valid",
+        "qini_ci95_bootstrap": NaN
+      },
+      {
+        "model": "T-learner",
+        "qini_coef": 0.060253888539222485,
+        "uplift_auc": 0.023662943408063835,
+        "uplift_at_30pct": 0.025890359627381995,
+        "split": "valid",
+        "qini_ci95_bootstrap": NaN
+      },
+      {
+        "model": "Class transformation",
+        "qini_coef": 0.03232915841945915,
+        "uplift_auc": 0.012785667818143493,
+        "uplift_at_30pct": 0.019864401100377363,
+        "split": "valid",
+        "qini_ci95_bootstrap": NaN
+      },
+      {
+        "model": "Random",
+        "qini_coef": 0.015381417846483877,
+        "uplift_auc": 0.006097126406139516,
+        "uplift_at_30pct": 0.013205124212758872,
+        "split": "test",
+        "qini_ci95_bootstrap": [
+          0.0008242280232110867,
+          0.031513399050168006
+        ]
+      },
+      {
+        "model": "S-learner",
+        "qini_coef": 0.08985817641557682,
+        "uplift_auc": 0.035241764495535774,
+        "uplift_at_30pct": 0.02957925713315239,
+        "split": "test",
+        "qini_ci95_bootstrap": [
+          0.07189242029062015,
+          0.10945343576979195
+        ]
+      },
+      {
+        "model": "T-learner",
+        "qini_coef": 0.06956782503865058,
+        "uplift_auc": 0.027249406192865006,
+        "uplift_at_30pct": 0.02649257070708791,
+        "split": "test",
+        "qini_ci95_bootstrap": [
+          0.04893140236068554,
+          0.08834316835108229
+        ]
+      },
+      {
+        "model": "Class transformation",
+        "qini_coef": 0.02948455040847183,
+        "uplift_auc": 0.01159677626475214,
+        "uplift_at_30pct": 0.018554074834694262,
+        "split": "test",
+        "qini_ci95_bootstrap": [
+          0.012273028432578652,
+          0.0495688067413792
+        ]
+      }
+    ],
+    "deciles_test": [
+      {
+        "decile": 1,
+        "n": 27960,
+        "rate_treatment": 0.2909263697215106,
+        "rate_control": 0.23150612027674294,
+        "observed_uplift": 0.05942024944476765,
+        "ci_low": 0.044768872239780905,
+        "ci_high": 0.07407162664975439,
+        "ipw_adjusted_uplift": 0.05619881166155627,
+        "mean_predicted_uplift": 0.061779160509809035
+      },
+      {
+        "decile": 2,
+        "n": 27959,
+        "rate_treatment": 0.0834104873327161,
+        "rate_control": 0.074815344293543,
+        "observed_uplift": 0.008595143039173095,
+        "ci_low": -0.00010729664771085695,
+        "ci_high": 0.017297582726057047,
+        "ipw_adjusted_uplift": 0.00867195694725681,
+        "mean_predicted_uplift": 0.009329107916501584
+      },
+      {
+        "decile": 3,
+        "n": 27959,
+        "rate_treatment": 0.025237391854821694,
+        "rate_control": 0.02227954971857411,
+        "observed_uplift": 0.002957842136247585,
+        "ci_low": -0.0019020407019928916,
+        "ci_high": 0.007817724974488061,
+        "ipw_adjusted_uplift": 0.002308413313141959,
+        "mean_predicted_uplift": 0.002546025200869926
+      },
+      {
+        "decile": 4,
+        "n": 27959,
+        "rate_treatment": 0.009389671361502348,
+        "rate_control": 0.006950880444856348,
+        "observed_uplift": 0.0024387909166459993,
+        "ci_low": -0.000328281394224078,
+        "ci_high": 0.005205863227516077,
+        "ipw_adjusted_uplift": 0.0023706115507896516,
+        "mean_predicted_uplift": 0.0011170039505095616
+      },
+      {
+        "decile": 5,
+        "n": 27959,
+        "rate_treatment": 0.00594585476933457,
+        "rate_control": 0.004711425206124852,
+        "observed_uplift": 0.001234429563209718,
+        "ci_low": -0.0010463899304688075,
+        "ci_high": 0.0035152490568882435,
+        "ipw_adjusted_uplift": 0.001241420767311788,
+        "mean_predicted_uplift": 0.0005704894542979668
+      },
+      {
+        "decile": 6,
+        "n": 27959,
+        "rate_treatment": 0.003285593934288121,
+        "rate_control": 0.00355534486845224,
+        "observed_uplift": -0.0002697509341641189,
+        "ci_low": -0.0022079239932004313,
+        "ci_high": 0.0016684221248721937,
+        "ipw_adjusted_uplift": -0.00015788158937834942,
+        "mean_predicted_uplift": 0.00025212294187659394
+      },
+      {
+        "decile": 7,
+        "n": 27959,
+        "rate_treatment": 0.0012192558335085138,
+        "rate_control": 0.0011978917105893627,
+        "observed_uplift": 2.1364122919151048e-05,
+        "ci_low": -0.0011179928542926808,
+        "ci_high": 0.001160721100130983,
+        "ipw_adjusted_uplift": 4.0368407679413926e-05,
+        "mean_predicted_uplift": 0.00010360650407735391
+      },
+      {
+        "decile": 8,
+        "n": 27959,
+        "rate_treatment": 0.0013090110632547926,
+        "rate_control": 0.0009352349777881693,
+        "observed_uplift": 0.0003737760854666233,
+        "ci_low": -0.0006516564908426142,
+        "ci_high": 0.0013992086617758608,
+        "ipw_adjusted_uplift": 0.00037123575523882746,
+        "mean_predicted_uplift": 3.456895237026404e-05
+      },
+      {
+        "decile": 9,
+        "n": 27959,
+        "rate_treatment": 0.0013506668917778154,
+        "rate_control": 0.0009374267635340989,
+        "observed_uplift": 0.0004132401282437165,
+        "ci_low": -0.0006173407494154638,
+        "ci_high": 0.0014438210059028967,
+        "ipw_adjusted_uplift": 0.00039853564389940276,
+        "mean_predicted_uplift": -2.458711906663704e-05
+      },
+      {
+        "decile": 10,
+        "n": 27960,
+        "rate_treatment": 0.05821888954419075,
+        "rate_control": 0.05802936996684036,
+        "observed_uplift": 0.00018951957735038882,
+        "ci_low": -0.007467003028063033,
+        "ci_high": 0.00784604218276381,
+        "ipw_adjusted_uplift": -0.0016174656374649335,
+        "mean_predicted_uplift": -0.0022429009973048294
+      }
+    ],
+    "targeting_test": [
+      {
+        "target_share": 0.1,
+        "uplift_in_target": 0.0593909500922501,
+        "incremental_per_100k_users": 593.9052525212526,
+        "share_of_all_incremental": 0.5742084640754486,
+        "ipw_incremental_per_100k_users": 561.6782298292279,
+        "ipw_share_of_all_incremental": 0.8447108218807764,
+        "random_targeting_share_of_incremental": 0.1
+      },
+      {
+        "target_share": 0.2,
+        "uplift_in_target": 0.0392869697523624,
+        "incremental_per_100k_users": 785.7337744329596,
+        "share_of_all_incremental": 0.7596750186566327,
+        "ipw_incremental_per_100k_users": 644.4607838512914,
+        "ipw_share_of_all_incremental": 0.9692079370113157,
+        "random_targeting_share_of_incremental": 0.2
+      },
+      {
+        "target_share": 0.3,
+        "uplift_in_target": 0.029589697885481436,
+        "incremental_per_100k_users": 887.6845866621816,
+        "share_of_all_incremental": 0.8582446458031632,
+        "ipw_incremental_per_100k_users": 658.1496588864209,
+        "ipw_share_of_all_incremental": 0.9897947076345304,
+        "random_targeting_share_of_incremental": 0.3
+      },
+      {
+        "target_share": 0.5,
+        "uplift_in_target": 0.019928371219312555,
+        "incremental_per_100k_users": 996.4185609656278,
+        "share_of_all_incremental": 0.9633724723589099,
+        "ipw_incremental_per_100k_users": 682.4978334167772,
+        "ipw_share_of_all_incremental": 1.0264120544116826,
+        "random_targeting_share_of_incremental": 0.5
+      },
+      {
+        "target_share": 1.0,
+        "uplift_in_target": 0.01034302504539912,
+        "incremental_per_100k_users": 1034.302504539912,
+        "share_of_all_incremental": 1.0,
+        "ipw_incremental_per_100k_users": 664.9355202750132,
+        "ipw_share_of_all_incremental": 1.0,
+        "random_targeting_share_of_incremental": 1.0
+      }
+    ]
+  },
+  "conversion": {
+    "chosen_on_validation": "T-learner",
+    "scores": [
+      {
+        "model": "Random",
+        "qini_coef": -0.030453177319569195,
+        "uplift_auc": -0.0009678178171971985,
+        "uplift_at_30pct": 0.0010191865691244343,
+        "split": "valid",
+        "qini_ci95_bootstrap": NaN
+      },
+      {
+        "model": "S-learner",
+        "qini_coef": 0.1493204248515595,
+        "uplift_auc": 0.004671005049504841,
+        "uplift_at_30pct": 0.0035008714879779827,
+        "split": "valid",
+        "qini_ci95_bootstrap": NaN
+      },
+      {
+        "model": "T-learner",
+        "qini_coef": 0.15335080630151562,
+        "uplift_auc": 0.004799712875724592,
+        "uplift_at_30pct": 0.0033033710077333073,
+        "split": "valid",
+        "qini_ci95_bootstrap": NaN
+      },
+      {
+        "model": "Class transformation",
+        "qini_coef": -0.08692232831135134,
+        "uplift_auc": -0.002734628306331514,
+        "uplift_at_30pct": 0.001036988845666064,
+        "split": "valid",
+        "qini_ci95_bootstrap": NaN
+      },
+      {
+        "model": "Random",
+        "qini_coef": -0.04064372380849227,
+        "uplift_auc": -0.0013546855907724826,
+        "uplift_at_30pct": 0.0009330722286392912,
+        "split": "test",
+        "qini_ci95_bootstrap": [
+          -0.08688648286391912,
+          0.011850133698904272
+        ]
+      },
+      {
+        "model": "S-learner",
+        "qini_coef": 0.17994239468282333,
+        "uplift_auc": 0.005953749716119663,
+        "uplift_at_30pct": 0.003461430413536349,
+        "split": "test",
+        "qini_ci95_bootstrap": [
+          0.09208316667233452,
+          0.26223127755104164
+        ]
+      },
+      {
+        "model": "T-learner",
+        "qini_coef": 0.1771904798539355,
+        "uplift_auc": 0.005858778965437619,
+        "uplift_at_30pct": 0.003401302892326292,
+        "split": "test",
+        "qini_ci95_bootstrap": [
+          0.0908235324099088,
+          0.29434520873493913
+        ]
+      },
+      {
+        "model": "Class transformation",
+        "qini_coef": -0.019969297585021667,
+        "uplift_auc": -0.0006497290772600423,
+        "uplift_at_30pct": 0.0015469380714053396,
+        "split": "test",
+        "qini_ci95_bootstrap": [
+          -0.09550725477470791,
+          0.05862266141981785
+        ]
+      }
+    ],
+    "deciles_test": [
+      {
+        "decile": 1,
+        "n": 27960,
+        "rate_treatment": 0.023807548734964747,
+        "rate_control": 0.015324675324675324,
+        "observed_uplift": 0.008482873410289422,
+        "ci_low": 0.004151122189483913,
+        "ci_high": 0.012814624631094932,
+        "ipw_adjusted_uplift": 0.008537623843768894,
+        "mean_predicted_uplift": 0.020231424296358626
+      },
+      {
+        "decile": 2,
+        "n": 27959,
+        "rate_treatment": 0.0022756964052425303,
+        "rate_control": 0.0014184397163120568,
+        "observed_uplift": 0.0008572566889304735,
+        "ci_low": -0.000428929682419008,
+        "ci_high": 0.0021434430602799547,
+        "ipw_adjusted_uplift": 0.0007450011916398627,
+        "mean_predicted_uplift": 0.0011510452090485919
+      },
+      {
+        "decile": 3,
+        "n": 27959,
+        "rate_treatment": 0.0008399479232287598,
+        "rate_control": 0.0009643201542912247,
+        "observed_uplift": -0.00012437223106246493,
+        "ci_low": -0.0011382013204446356,
+        "ci_high": 0.0008894568583197057,
+        "ipw_adjusted_uplift": -0.00017643409741696875,
+        "mean_predicted_uplift": 0.00039220595418240823
+      },
+      {
+        "decile": 4,
+        "n": 27959,
+        "rate_treatment": 0.00025283384602418777,
+        "rate_control": 0.0004730368968779565,
+        "observed_uplift": -0.0002202030508537687,
+        "ci_low": -0.000906223766553137,
+        "ci_high": 0.0004658176648455996,
+        "ipw_adjusted_uplift": -0.0002863257254292472,
+        "mean_predicted_uplift": 0.0001693794676477382
+      },
+      {
+        "decile": 5,
+        "n": 27959,
+        "rate_treatment": 0.0003807911994922784,
+        "rate_control": 0.00023126734505087883,
+        "observed_uplift": 0.00014952385444139956,
+        "ci_low": -0.0003675242112327031,
+        "ci_high": 0.0006665719201155022,
+        "ipw_adjusted_uplift": 0.00014684190485718735,
+        "mean_predicted_uplift": 9.31714034597852e-05
+      },
+      {
+        "decile": 6,
+        "n": 27959,
+        "rate_treatment": 0.0001682935038707506,
+        "rate_control": 0.0,
+        "observed_uplift": 0.0001682935038707506,
+        "ci_low": 3.3762794373660716e-06,
+        "ci_high": 0.0003332107283041351,
+        "ipw_adjusted_uplift": 0.0001665241964869208,
+        "mean_predicted_uplift": 6.030487182161485e-05
+      },
+      {
+        "decile": 7,
+        "n": 27959,
+        "rate_treatment": 8.43846251213029e-05,
+        "rate_control": 0.0,
+        "observed_uplift": 8.43846251213029e-05,
+        "ci_low": -3.2564031205655256e-05,
+        "ci_high": 0.00020133328144826106,
+        "ipw_adjusted_uplift": 8.446771555423529e-05,
+        "mean_predicted_uplift": 4.2978941245993264e-05
+      },
+      {
+        "decile": 8,
+        "n": 27959,
+        "rate_treatment": 4.2153184673102054e-05,
+        "rate_control": 0.0,
+        "observed_uplift": 4.2153184673102054e-05,
+        "ci_low": -4.0467057286177955e-05,
+        "ci_high": 0.00012477342663238207,
+        "ipw_adjusted_uplift": 4.210277278393855e-05,
+        "mean_predicted_uplift": 3.1676745029561624e-05
+      },
+      {
+        "decile": 9,
+        "n": 27959,
+        "rate_treatment": 0.00012651821862348178,
+        "rate_control": 0.0,
+        "observed_uplift": 0.00012651821862348178,
+        "ci_low": -1.6644585228389524e-05,
+        "ci_high": 0.0002696810224753531,
+        "ipw_adjusted_uplift": 0.00012506216082249167,
+        "mean_predicted_uplift": 2.4176921710230096e-05
+      },
+      {
+        "decile": 10,
+        "n": 27960,
+        "rate_treatment": 0.003075885897273838,
+        "rate_control": 0.0028388928317956,
+        "observed_uplift": 0.0002369930654782383,
+        "ci_low": -0.0015150669001242783,
+        "ci_high": 0.001989053031080755,
+        "ipw_adjusted_uplift": 9.58487534833039e-05,
+        "mean_predicted_uplift": -0.002828563769725521
+      }
+    ],
+    "targeting_test": [
+      {
+        "target_share": 0.1,
+        "uplift_in_target": 0.0084838609066076,
+        "incremental_per_100k_users": 84.8380021917086,
+        "share_of_all_incremental": 0.7467335672697444,
+        "ipw_incremental_per_100k_users": 85.38537706107381,
+        "ipw_share_of_all_incremental": 0.9096863558426072,
+        "random_targeting_share_of_incremental": 0.1
+      },
+      {
+        "target_share": 0.2,
+        "uplift_in_target": 0.005083084659902086,
+        "incremental_per_100k_users": 101.66096598343472,
+        "share_of_all_incremental": 0.8948072069089523,
+        "ipw_incremental_per_100k_users": 93.4531998552461,
+        "ipw_share_of_all_incremental": 0.9956400468588684,
+        "random_targeting_share_of_incremental": 0.2
+      },
+      {
+        "target_share": 0.3,
+        "uplift_in_target": 0.003401302892326292,
+        "incremental_per_100k_users": 102.03835685557969,
+        "share_of_all_incremental": 0.8981289545330307,
+        "ipw_incremental_per_100k_users": 89.89718499090672,
+        "ipw_share_of_all_incremental": 0.9577546581119262,
+        "random_targeting_share_of_incremental": 0.3
+      },
+      {
+        "target_share": 0.5,
+        "uplift_in_target": 0.0021058095051219813,
+        "incremental_per_100k_users": 105.29047525609906,
+        "share_of_all_incremental": 0.9267536971208604,
+        "ipw_incremental_per_100k_users": 89.08722214933104,
+        "ipw_share_of_all_incremental": 0.9491254036531226,
+        "random_targeting_share_of_incremental": 0.5
+      },
+      {
+        "target_share": 1.0,
+        "uplift_in_target": 0.0011361214482683403,
+        "incremental_per_100k_users": 113.61214482683404,
+        "share_of_all_incremental": 1.0,
+        "ipw_incremental_per_100k_users": 93.86243567650818,
+        "ipw_share_of_all_incremental": 1.0000000000000004,
+        "random_targeting_share_of_incremental": 1.0
+      }
+    ]
+  }
+}

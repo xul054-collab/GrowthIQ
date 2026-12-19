@@ -1,0 +1,253 @@
+/home/claude/GrowthIQ/scripts/20_criteo_ab_test.py:134: RuntimeWarning: divide by zero encountered in scalar divide
+  "relative_to_control_rate": ate / p0}
+{
+  "rows": 1397960,
+  "srm": {
+    "observed_treatment_share": 0.8500007153280494,
+    "design_ratio": 0.85,
+    "chi2": 5.610416074344051e-06,
+    "p_value": 0.998110107112938,
+    "verdict": "no SRM"
+  },
+  "balance": {
+    "smd": {
+      "f0": -0.005007002502679825,
+      "f1": 0.026360763236880302,
+      "f2": -0.006818597670644522,
+      "f3": -0.04663538560271263,
+      "f4": 0.007243635132908821,
+      "f5": -0.03034019097685814,
+      "f6": -0.04184539616107941,
+      "f7": 0.020802706480026245,
+      "f8": -0.022885378450155258,
+      "f9": 0.024239256978034973,
+      "f10": 0.011302214115858078,
+      "f11": -0.00559150381013751
+    },
+    "max_abs_smd": 0.04663538560271263,
+    "propensity_auc_5fold_300k": 0.5127704405968401,
+    "rule": "|SMD| < 0.1 is the usual balance threshold; AUC near 0.5 means features do not predict assignment"
+  },
+  "itt": {
+    "visit": {
+      "n_treatment": 1188267,
+      "n_control": 209693,
+      "rate_treatment": 0.04854380370741593,
+      "rate_control": 0.038198700004291986,
+      "abs_diff": 0.010345103703123942,
+      "abs_diff_ci95": [
+        0.009438260999953367,
+        0.011251946406294518
+      ],
+      "z_stat": 20.638399875877298,
+      "p_value_two_sided": 1.2410343088039074e-94,
+      "chi2_p_value": 1.241034308804289e-94,
+      "relative_lift": 0.27082344954047044,
+      "relative_lift_ci95": [
+        0.24204640537360822,
+        0.30026723068865513
+      ]
+    },
+    "conversion": {
+      "n_treatment": 1188267,
+      "n_control": 209693,
+      "rate_treatment": 0.003089373011284501,
+      "rate_control": 0.0019361638204422656,
+      "abs_diff": 0.0011532091908422353,
+      "abs_diff_ci95": [
+        0.0009402366265367066,
+        0.0013661817551477641
+      ],
+      "z_stat": 9.02861087492866,
+      "p_value_two_sided": 1.7386473594433773e-19,
+      "chi2_p_value": 1.7386473594433284e-19,
+      "relative_lift": 0.5956155045696572,
+      "relative_lift_ci95": [
+        0.44030578629673656,
+        0.7676724363992444
+      ]
+    }
+  },
+  "power": {
+    "visit": {
+      "mde_abs": 0.0012719475308281389,
+      "mde_relative": 0.03329818896154119,
+      "observed_abs_diff": 0.010345103703123942,
+      "achieved_power_for_observed_effect": 1.0,
+      "planning_users_per_arm_50_50_for_5pct_rel_lift": 161892,
+      "planning_users_per_arm_50_50_for_10pct_rel_lift": 41418
+    },
+    "conversion": {
+      "mde_abs": 0.0002917107509614287,
+      "mde_relative": 0.1506642918752583,
+      "observed_abs_diff": 0.0011532091908422353,
+      "achieved_power_for_observed_effect": 1.0,
+      "planning_users_per_arm_50_50_for_5pct_rel_lift": 3317543,
+      "planning_users_per_arm_50_50_for_10pct_rel_lift": 849573
+    }
+  },
+  "descriptive_conversion_given_visit": {
+    "treatment": 0.06364093407069674,
+    "control": 0.050686641697877656,
+    "note": "not a causal effect: visit is itself affected by treatment"
+  },
+  "exposure": {
+    "exposure_rate_treatment": 0.0360365136791647,
+    "exposure_rate_control": 0.0,
+    "naive_exposed_vs_unexposed_visit_in_treatment": {
+      "exposed": 0.41453959505849935,
+      "unexposed": 0.034861529919350195,
+      "note": "biased: who gets exposed is not random (ad auctions select users)"
+    },
+    "cace_visit": {
+      "cace": 0.28707282272716605,
+      "ci95_bootstrap": [
+        0.2628416246509076,
+        0.31290886677817004
+      ],
+      "n_boot": 500
+    },
+    "cace_conversion": {
+      "cace": 0.03200113088378437,
+      "ci95_bootstrap": [
+        0.026233443659041757,
+        0.03742594983574945
+      ],
+      "n_boot": 500
+    },
+    "cace_visit_aipw": {
+      "cace": 0.20346175170218006,
+      "ci95": [
+        0.1801774443848676,
+        0.22674605901949252
+      ]
+    },
+    "cace_conversion_aipw": {
+      "cace": 0.028624298054479712,
+      "ci95": [
+        0.022188270708255343,
+        0.035060325400704084
+      ]
+    }
+  },
+  "robustness_dedup": {
+    "rows": 1375736,
+    "visit": {
+      "abs_diff": 0.0111120168736758,
+      "abs_diff_ci95": [
+        0.010199754757001134,
+        0.012024278990350468
+      ],
+      "relative_lift": 0.2899251443732216
+    },
+    "conversion": {
+      "abs_diff": 0.0012036807931681578,
+      "abs_diff_ci95": [
+        0.0009892845626451072,
+        0.0014180770236912085
+      ],
+      "relative_lift": 0.6195991353798358
+    }
+  },
+  "adjusted": {
+    "ols_hc1": {
+      "visit": {
+        "ate": 0.006920476692569881,
+        "ci95": [
+          0.006138796086399575,
+          0.0077021572987401865
+        ]
+      },
+      "conversion": {
+        "ate": 0.0009267381912174444,
+        "ci95": [
+          0.0007280270778922981,
+          0.0011254493045425907
+        ]
+      }
+    },
+    "aipw_crossfit": {
+      "propensity_auc_crossfit": 0.5090460781318304,
+      "propensity_range": [
+        0.5959469350031956,
+        0.99
+      ],
+      "visit": {
+        "ate": 0.007169281171490773,
+        "ci95": [
+          0.006345256079976205,
+          0.007993306263005342
+        ],
+        "se": 0.0004204286905343021,
+        "p_value": 3.359771763056739e-65,
+        "relative_to_control_rate": 0.18768390470579463
+      },
+      "conversion": {
+        "ate": 0.0010086202412604242,
+        "ci95": [
+          0.0007815420162619983,
+          0.00123569846625885
+        ],
+        "se": 0.00011585836616876123,
+        "p_value": 3.1581138620509223e-18,
+        "relative_to_control_rate": 0.520937448893158
+      },
+      "exposure": {
+        "ate": 0.03523650568970284,
+        "ci95": [
+          0.03491255037698737,
+          0.0355604610024183
+        ],
+        "se": 0.00016528635998966438,
+        "p_value": 0.0,
+        "relative_to_control_rate": Infinity
+      }
+    },
+    "propensity_decile_stratified": {
+      "visit": 0.008479146890589838,
+      "conversion": 0.0010237164037756605
+    },
+    "treat_share_by_propensity_decile": {
+      "0": {
+        "treat_share": 0.8487,
+        "visit_rate": 0.0904
+      },
+      "1": {
+        "treat_share": 0.846,
+        "visit_rate": 0.0257
+      },
+      "2": {
+        "treat_share": 0.8457,
+        "visit_rate": 0.0232
+      },
+      "3": {
+        "treat_share": 0.8468,
+        "visit_rate": 0.0176
+      },
+      "4": {
+        "treat_share": 0.8483,
+        "visit_rate": 0.0124
+      },
+      "5": {
+        "treat_share": 0.8492,
+        "visit_rate": 0.0085
+      },
+      "6": {
+        "treat_share": 0.8482,
+        "visit_rate": 0.0121
+      },
+      "7": {
+        "treat_share": 0.8491,
+        "visit_rate": 0.023
+      },
+      "8": {
+        "treat_share": 0.851,
+        "visit_rate": 0.0582
+      },
+      "9": {
+        "treat_share": 0.867,
+        "visit_rate": 0.1988
+      }
+    }
+  }
+}

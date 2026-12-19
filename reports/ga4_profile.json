@@ -1,0 +1,114 @@
+{
+  "sessions_raw_rows": 360129,
+  "sessions_missing_raw": {
+    "session_source": 95318,
+    "session_medium": 94554
+  },
+  "sessions_duplicate_keys": 0,
+  "sessions_placeholder_share": {
+    "first_user_source": 0.3319,
+    "first_user_medium": 0.4391,
+    "session_source": 0.3769,
+    "session_medium": 0.4072,
+    "device_category": 0.0,
+    "country": 0.008
+  },
+  "sessions_ga_session_number_missing": 0,
+  "purchase_events": 5692,
+  "purchase_events_without_txn": 906,
+  "purchase_events_duplicate_txn": 320,
+  "orders_dedup": 4466,
+  "orders_distinct_txn_ids": 4451,
+  "buyers_with_valid_order": 3713,
+  "repeat_buyers": 440,
+  "orders_per_buyer_dist": {
+    "1": 3273,
+    "2": 302,
+    "3": 77,
+    "4": 22,
+    "5": 11,
+    "6": 12
+  },
+  "order_revenue_usd": {
+    "sum": 308830.0,
+    "mean": 69.15,
+    "median": 48.0,
+    "zero_revenue_orders": 0
+  },
+  "purchase_item_rows": 16003,
+  "purchase_items_missing_raw": {
+    "transaction_id": 59,
+    "item_brand": 213,
+    "item_category": 230,
+    "price_in_usd": 448,
+    "quantity": 448,
+    "item_revenue_in_usd": 448
+  },
+  "purchase_items_placeholder_item_id": 0.028,
+  "purchase_items_distinct_items": 810,
+  "item_funnel_rows": 7041,
+  "item_funnel_placeholder_item_share_of_rows": 0.0016,
+  "reconciliation": {
+    "sessions_rows_vs_bq_n_sessions": [
+      360129,
+      360129
+    ],
+    "sum_session_events_vs_bq_n_events": [
+      4295584,
+      4295584
+    ],
+    "distinct_users_vs_bq_n_users": [
+      270154,
+      270154
+    ],
+    "purchase_events_vs_bq": [
+      5692,
+      5692
+    ],
+    "purchase_events_no_txn_vs_bq": [
+      906,
+      906
+    ],
+    "session_orders_sum_vs_orders_table": [
+      4466,
+      4466
+    ],
+    "session_revenue_sum_vs_orders_revenue": [
+      308830.0,
+      308830.0
+    ]
+  },
+  "reconciliation_all_match": true,
+  "session_funnel": {
+    "has_view_item": 77020,
+    "has_add_to_cart": 15188,
+    "has_begin_checkout": 11106,
+    "has_add_payment_info": 6815,
+    "has_purchase": 4848,
+    "sessions": 360129
+  },
+  "session_conversion_rate": 0.01346,
+  "sessions_by_device": {
+    "desktop": 208942,
+    "mobile": 143185,
+    "tablet": 8002
+  },
+  "sessions_top_session_medium": {
+    "unknown": 146639,
+    "referral": 132249,
+    "organic": 74433,
+    "cpc": 5710,
+    "affiliate": 1012,
+    "email": 86
+  },
+  "users_by_first_month": {
+    "2020-11": 79421,
+    "2020-12": 99664,
+    "2021-01": 91069
+  },
+  "users_with_2plus_sessions": 47364,
+  "date_range": [
+    "2020-11-01",
+    "2021-01-31"
+  ]
+}

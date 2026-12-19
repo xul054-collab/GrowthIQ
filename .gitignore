@@ -1,0 +1,10 @@
+# raw and processed data are not redistributed (see docs/data_sources.md)
+/data/
+*.duckdb
+powerbi/data/pbi_*.csv
+reports/criteo/*.parquet
+__pycache__/
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+*.pbix.bak

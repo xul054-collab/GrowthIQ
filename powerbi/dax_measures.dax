@@ -1,0 +1,168 @@
+// =====================================================================================
+// GrowthIQ | Power BI DAX measures
+// Put all measures in one empty table called  _Measures  (Home > Enter data > name it _Measures > Load).
+// Table names below are the names you give the CSVs when loading (see powerbi_guide.md, step 2).
+// Every number these measures produce on the full data is listed in expected_values.md, so you can verify your build.
+// =====================================================================================
+
+// ---------- 1. Traffic ----------
+Sessions = COUNTROWS ( pbi_fct_sessions )
+
+Users = DISTINCTCOUNT ( pbi_fct_sessions[user_key] )
+
+// New users are counted on their FIRST-SEEN date, via the inactive relationship dim_user[first_seen_date_key] -> dim_date
+New Users =
+CALCULATE (
+    COUNTROWS ( pbi_dim_user ),
+    USERELATIONSHIP ( pbi_dim_user[first_seen_date_key], pbi_dim_date[date_key] )
+)
+
+First Session Share =
+DIVIDE ( CALCULATE ( [Sessions], pbi_fct_sessions[is_first_session] = 1 ), [Sessions] )
+
+Avg Session Duration (sec) = AVERAGE ( pbi_fct_sessions[duration_sec] )
+
+Pages per Session = DIVIDE ( SUM ( pbi_fct_sessions[n_page_views] ), [Sessions] )
+
+// ---------- 2. Funnel (open funnel: session reached the step at least once) ----------
+Sessions with View = CALCULATE ( [Sessions], pbi_fct_sessions[has_view_item] = 1 )
+Sessions with Add to Cart = CALCULATE ( [Sessions], pbi_fct_sessions[has_add_to_cart] = 1 )
+Sessions with Checkout = CALCULATE ( [Sessions], pbi_fct_sessions[has_begin_checkout] = 1 )
+Sessions with Payment Info = CALCULATE ( [Sessions], pbi_fct_sessions[has_add_payment_info] = 1 )
+Purchasing Sessions = CALCULATE ( [Sessions], pbi_fct_sessions[has_purchase] = 1 )
+
+View Rate = DIVIDE ( [Sessions with View], [Sessions] )
+Add to Cart Rate = DIVIDE ( [Sessions with Add to Cart], [Sessions] )
+Session Conversion Rate = DIVIDE ( [Purchasing Sessions], [Sessions] )
+View to Cart = DIVIDE ( [Sessions with Add to Cart], [Sessions with View] )
+Cart to Checkout = DIVIDE ( [Sessions with Checkout], [Sessions with Add to Cart] )
+Checkout to Purchase = DIVIDE ( [Purchasing Sessions], [Sessions with Checkout] )
+
+// One measure for the funnel visual: the step comes from the disconnected table funnel_steps
+Funnel Sessions =
+SWITCH (
+    SELECTEDVALUE ( funnel_steps[step_order] ),
+    0, [Sessions],
+    1, [Sessions with View],
+    2, [Sessions with Add to Cart],
+    3, [Sessions with Checkout],
+    4, [Sessions with Payment Info],
+    5, [Purchasing Sessions]
+)
+
+Funnel % of Sessions = DIVIDE ( [Funnel Sessions], [Sessions] )
+
+// 95% Wilson score interval for the session conversion rate (robust for small samples, e.g. Email)
+CVR CI Low =
+VAR n = [Sessions]
+VAR p = [Session Conversion Rate]
+VAR z = 1.96
+RETURN
+    IF ( n > 0,
+        ( p + z ^ 2 / ( 2 * n ) - z * SQRT ( p * ( 1 - p ) / n + z ^ 2 / ( 4 * n ^ 2 ) ) ) / ( 1 + z ^ 2 / n ) )
+
+CVR CI High =
+VAR n = [Sessions]
+VAR p = [Session Conversion Rate]
+VAR z = 1.96
+RETURN
+    IF ( n > 0,
+        ( p + z ^ 2 / ( 2 * n ) + z * SQRT ( p * ( 1 - p ) / n + z ^ 2 / ( 4 * n ^ 2 ) ) ) / ( 1 + z ^ 2 / n ) )
+
+// ---------- 3. Orders & revenue (deduplicated orders only) ----------
+Orders = COUNTROWS ( pbi_fct_orders )
+
+Revenue = SUM ( pbi_fct_orders[revenue_usd] )
+
+Buyers = DISTINCTCOUNT ( pbi_fct_orders[user_key] )
+
+AOV = DIVIDE ( [Revenue], [Orders] )
+
+Revenue per Session = DIVIDE ( [Revenue], [Sessions] )
+
+Revenue per User = DIVIDE ( [Revenue], [Users] )
+
+Revenue Share = DIVIDE ( [Revenue], CALCULATE ( [Revenue], REMOVEFILTERS ( pbi_dim_channel ) ) )
+
+// ---------- 4. Repeat purchase ----------
+Repeat Buyers = CALCULATE ( [Buyers], pbi_fct_orders[order_no] >= 2 )
+
+Repeat Rate = DIVIDE ( [Repeat Buyers], [Buyers] )
+
+// "True" repeat: the 2nd order came at least one day after the 1st (same-day 2nd orders look like split / top-up orders)
+Next-day Repeat Buyers =
+CALCULATE (
+    [Buyers],
+    pbi_fct_orders[order_no] = 2,
+    pbi_fct_orders[days_since_prev_order] >= 1
+)
+
+Next-day Repeat Rate = DIVIDE ( [Next-day Repeat Buyers], [Buyers] )
+
+// ---------- 5. Time intelligence (requires: pbi_dim_date marked as date table on column [date]) ----------
+// Only Nov 2020 - Jan 2021 exists, so YoY is impossible; WoW / MoM / rolling 7 days are used instead.
+Revenue Prev Week = CALCULATE ( [Revenue], DATEADD ( pbi_dim_date[date], -7, DAY ) )
+Revenue WoW % = DIVIDE ( [Revenue] - [Revenue Prev Week], [Revenue Prev Week] )
+
+Sessions Prev Week = CALCULATE ( [Sessions], DATEADD ( pbi_dim_date[date], -7, DAY ) )
+Sessions WoW % = DIVIDE ( [Sessions] - [Sessions Prev Week], [Sessions Prev Week] )
+
+Revenue Prev Month = CALCULATE ( [Revenue], DATEADD ( pbi_dim_date[date], -1, MONTH ) )
+Revenue MoM % = DIVIDE ( [Revenue] - [Revenue Prev Month], [Revenue Prev Month] )
+
+Revenue MTD = TOTALMTD ( [Revenue], pbi_dim_date[date] )
+
+Revenue Rolling 7D =
+CALCULATE (
+    [Revenue],
+    DATESINPERIOD ( pbi_dim_date[date], MAX ( pbi_dim_date[date] ), -7, DAY )
+)
+
+// ---------- 6. Cohort retention (from agg_cohort_retention, computed in BigQuery: sql/bigquery/analysis/02) ----------
+Cohort Active Users = SUM ( agg_cohort_retention[active_users] )
+Cohort Size = SUM ( agg_cohort_retention[cohort_size] )
+// In a matrix (cohort_week x week_offset) each cell is one row; in a total row it becomes the
+// cohort-size-weighted average over the cohorts that were actually observed at that offset.
+Retention % = DIVIDE ( [Cohort Active Users], [Cohort Size] )
+
+// ---------- 7. RFM (snapshot as of 2021-02-01, stored on pbi_dim_user) ----------
+RFM Buyers = CALCULATE ( COUNTROWS ( pbi_dim_user ), pbi_dim_user[is_buyer] = 1 )
+
+RFM Revenue = SUM ( pbi_dim_user[lifetime_revenue_usd] )
+
+RFM Revenue Share =
+DIVIDE ( [RFM Revenue], CALCULATE ( [RFM Revenue], REMOVEFILTERS ( pbi_dim_user[rfm_segment] ) ) )
+
+RFM Buyer Share =
+DIVIDE ( [RFM Buyers], CALCULATE ( [RFM Buyers], REMOVEFILTERS ( pbi_dim_user[rfm_segment] ) ) )
+
+Avg Recency (days) = AVERAGE ( pbi_dim_user[recency_days] )
+
+// ---------- 8. Product ----------
+Product Revenue = SUM ( pbi_fct_order_items[item_revenue_usd] )
+
+Units Sold = SUM ( pbi_fct_order_items[quantity] )
+
+Product Orders = DISTINCTCOUNT ( pbi_fct_order_items[order_key] )
+
+Product Revenue Rank =
+IF (
+    HASONEVALUE ( pbi_dim_product[product_key] ),
+    RANKX ( ALLSELECTED ( pbi_dim_product[product_key] ), [Product Revenue], , DESC, DENSE )
+)
+
+Category Revenue Share =
+DIVIDE ( [Product Revenue], CALCULATE ( [Product Revenue], REMOVEFILTERS ( pbi_dim_product ) ) )
+
+// Pareto: share of revenue earned by this product and every product that earned at least as much
+Cumulative Revenue Share =
+VAR CurrentRevenue = [Product Revenue]
+VAR AllProducts =
+    ADDCOLUMNS ( ALLSELECTED ( pbi_dim_product[product_key] ), "@rev", [Product Revenue] )
+VAR Cumulative = SUMX ( FILTER ( AllProducts, [@rev] >= CurrentRevenue ), [@rev] )
+RETURN
+    IF ( CurrentRevenue > 0, DIVIDE ( Cumulative, SUMX ( AllProducts, [@rev] ) ) )
+
+// Add-to-cart events by product (view events are NOT used: their item_ids do not match purchased items in this sample)
+Add to Cart Events =
+CALCULATE ( SUM ( pbi_fct_product_funnel[n_event_items] ), pbi_fct_product_funnel[funnel_step] = "add_to_cart" )

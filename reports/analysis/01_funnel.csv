@@ -1,0 +1,79 @@
+segment_type,segment,step_order,step,reached,reached_pct_of_sessions,strict_n,strict_step_conversion,strict_step_dropoff
+channel_group,Affiliates,0,session,1329,1.0,1329,,
+channel_group,Affiliates,1,view_item,176,0.1324,176,0.1324,0.8676
+channel_group,Affiliates,2,add_to_cart,33,0.0248,33,0.1875,0.8125
+channel_group,Affiliates,3,begin_checkout,23,0.0173,10,0.303,0.697
+channel_group,Affiliates,4,add_payment_info,6,0.0045,4,0.4,0.6
+channel_group,Affiliates,5,purchase,2,0.0015,2,0.5,0.5
+channel_group,Direct,0,session,37786,1.0,37786,,
+channel_group,Direct,1,view_item,8602,0.2277,8602,0.2277,0.7723
+channel_group,Direct,2,add_to_cart,1596,0.0422,1594,0.1853,0.8147
+channel_group,Direct,3,begin_checkout,1119,0.0296,616,0.3864,0.6136
+channel_group,Direct,4,add_payment_info,444,0.0118,268,0.4351,0.5649
+channel_group,Direct,5,purchase,306,0.0081,190,0.709,0.291
+channel_group,Email,0,session,197,1.0,197,,
+channel_group,Email,1,view_item,128,0.6497,128,0.6497,0.3503
+channel_group,Email,2,add_to_cart,47,0.2386,47,0.3672,0.6328
+channel_group,Email,3,begin_checkout,32,0.1624,24,0.5106,0.4894
+channel_group,Email,4,add_payment_info,28,0.1421,23,0.9583,0.0417
+channel_group,Email,5,purchase,23,0.1168,18,0.7826,0.2174
+channel_group,Not recorded,0,session,94553,1.0,94553,,
+channel_group,Not recorded,1,view_item,6429,0.068,6429,0.068,0.932
+channel_group,Not recorded,2,add_to_cart,579,0.0061,575,0.0894,0.9106
+channel_group,Not recorded,3,begin_checkout,5,0.0001,3,0.0052,0.9948
+channel_group,Not recorded,4,add_payment_info,2,0.0,1,0.3333,0.6667
+channel_group,Not recorded,5,purchase,1,0.0,1,1.0,0.0
+channel_group,Obfuscated,0,session,31772,1.0,31772,,
+channel_group,Obfuscated,1,view_item,7145,0.2249,7145,0.2249,0.7751
+channel_group,Obfuscated,2,add_to_cart,1376,0.0433,1376,0.1926,0.8074
+channel_group,Obfuscated,3,begin_checkout,1042,0.0328,546,0.3968,0.6032
+channel_group,Obfuscated,4,add_payment_info,474,0.0149,268,0.4908,0.5092
+channel_group,Obfuscated,5,purchase,318,0.01,184,0.6866,0.3134
+channel_group,Organic Search,0,session,103039,1.0,103039,,
+channel_group,Organic Search,1,view_item,27142,0.2634,27142,0.2634,0.7366
+channel_group,Organic Search,2,add_to_cart,5219,0.0507,5219,0.1923,0.8077
+channel_group,Organic Search,3,begin_checkout,4308,0.0418,2268,0.4346,0.5654
+channel_group,Organic Search,4,add_payment_info,2446,0.0237,1365,0.6019,0.3981
+channel_group,Organic Search,5,purchase,1662,0.0161,965,0.707,0.293
+channel_group,Paid Search,0,session,7672,1.0,7672,,
+channel_group,Paid Search,1,view_item,1656,0.2158,1656,0.2158,0.7842
+channel_group,Paid Search,2,add_to_cart,271,0.0353,271,0.1636,0.8364
+channel_group,Paid Search,3,begin_checkout,180,0.0235,92,0.3395,0.6605
+channel_group,Paid Search,4,add_payment_info,64,0.0083,34,0.3696,0.6304
+channel_group,Paid Search,5,purchase,47,0.0061,29,0.8529,0.1471
+channel_group,Referral,0,session,27290,1.0,27290,,
+channel_group,Referral,1,view_item,8255,0.3025,8255,0.3025,0.6975
+channel_group,Referral,2,add_to_cart,2232,0.0818,2232,0.2704,0.7296
+channel_group,Referral,3,begin_checkout,1908,0.0699,1094,0.4901,0.5099
+channel_group,Referral,4,add_payment_info,1409,0.0516,848,0.7751,0.2249
+channel_group,Referral,5,purchase,1061,0.0389,665,0.7842,0.2158
+channel_group,Self-referral,0,session,56491,1.0,56491,,
+channel_group,Self-referral,1,view_item,17487,0.3096,17487,0.3096,0.6904
+channel_group,Self-referral,2,add_to_cart,3835,0.0679,3826,0.2188,0.7812
+channel_group,Self-referral,3,begin_checkout,2489,0.0441,1306,0.3413,0.6587
+channel_group,Self-referral,4,add_payment_info,1942,0.0344,1047,0.8017,0.1983
+channel_group,Self-referral,5,purchase,1428,0.0253,794,0.7584,0.2416
+device,Desktop,0,session,208942,1.0,208942,,
+device,Desktop,1,view_item,44819,0.2145,44819,0.2145,0.7855
+device,Desktop,2,add_to_cart,8790,0.0421,8780,0.1959,0.8041
+device,Desktop,3,begin_checkout,6392,0.0306,3425,0.3901,0.6099
+device,Desktop,4,add_payment_info,3885,0.0186,2196,0.6412,0.3588
+device,Desktop,5,purchase,2749,0.0132,1606,0.7313,0.2687
+device,Mobile,0,session,143185,1.0,143185,,
+device,Mobile,1,view_item,30501,0.213,30501,0.213,0.787
+device,Mobile,2,add_to_cart,6077,0.0424,6072,0.1991,0.8009
+device,Mobile,3,begin_checkout,4474,0.0312,2404,0.3959,0.6041
+device,Mobile,4,add_payment_info,2778,0.0194,1574,0.6547,0.3453
+device,Mobile,5,purchase,1995,0.0139,1180,0.7497,0.2503
+device,Tablet,0,session,8002,1.0,8002,,
+device,Tablet,1,view_item,1700,0.2124,1700,0.2124,0.7876
+device,Tablet,2,add_to_cart,321,0.0401,321,0.1888,0.8112
+device,Tablet,3,begin_checkout,240,0.03,130,0.405,0.595
+device,Tablet,4,add_payment_info,152,0.019,88,0.6769,0.3231
+device,Tablet,5,purchase,104,0.013,62,0.7045,0.2955
+overall,All sessions,0,session,360129,1.0,360129,,
+overall,All sessions,1,view_item,77020,0.2139,77020,0.2139,0.7861
+overall,All sessions,2,add_to_cart,15188,0.0422,15173,0.197,0.803
+overall,All sessions,3,begin_checkout,11106,0.0308,5959,0.3927,0.6073
+overall,All sessions,4,add_payment_info,6815,0.0189,3858,0.6474,0.3526
+overall,All sessions,5,purchase,4848,0.0135,2848,0.7382,0.2618

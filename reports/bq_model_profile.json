@@ -1,0 +1,131 @@
+{
+ "_run": "BigQuery growthiq-518204.growthiq_ga4, 2026-12-18 22:20 PT",
+ "rows": {
+  "stg_events": 4295584,
+  "stg_event_items": 3509655,
+  "fct_sessions": 360129,
+  "dim_user": 270154,
+  "fct_order_items": 13228,
+  "fct_product_funnel_monthly": 7041,
+  "fct_orders": 4466,
+  "dim_product": 1393,
+  "dim_channel": 246,
+  "dim_geo": 109,
+  "dim_date": 92,
+  "dim_device": 3
+ },
+ "session_channel": [
+  {
+   "channel_group": "Organic Search",
+   "sessions": 103039,
+   "purchasing_sessions": 1662,
+   "revenue_usd": 98377.0,
+   "session_cvr": 0.0161
+  },
+  {
+   "channel_group": "Not recorded",
+   "sessions": 94553,
+   "purchasing_sessions": 1,
+   "revenue_usd": 12.0,
+   "session_cvr": 0.0
+  },
+  {
+   "channel_group": "Self-referral",
+   "sessions": 56491,
+   "purchasing_sessions": 1428,
+   "revenue_usd": 99005.0,
+   "session_cvr": 0.0253
+  },
+  {
+   "channel_group": "Direct",
+   "sessions": 37786,
+   "purchasing_sessions": 306,
+   "revenue_usd": 20440.0,
+   "session_cvr": 0.0081
+  },
+  {
+   "channel_group": "Obfuscated",
+   "sessions": 31772,
+   "purchasing_sessions": 318,
+   "revenue_usd": 18886.0,
+   "session_cvr": 0.01
+  },
+  {
+   "channel_group": "Referral",
+   "sessions": 27290,
+   "purchasing_sessions": 1061,
+   "revenue_usd": 67324.0,
+   "session_cvr": 0.0389
+  },
+  {
+   "channel_group": "Paid Search",
+   "sessions": 7672,
+   "purchasing_sessions": 47,
+   "revenue_usd": 2960.0,
+   "session_cvr": 0.0061
+  },
+  {
+   "channel_group": "Affiliates",
+   "sessions": 1329,
+   "purchasing_sessions": 2,
+   "revenue_usd": 167.0,
+   "session_cvr": 0.0015
+  },
+  {
+   "channel_group": "Email",
+   "sessions": 197,
+   "purchasing_sessions": 23,
+   "revenue_usd": 1659.0,
+   "session_cvr": 0.1168
+  }
+ ],
+ "first_user_channel": [
+  {
+   "channel_group": "Organic Search",
+   "users": 101742,
+   "buyers": 1336,
+   "revenue_usd": 107783.0,
+   "buyer_rate": 0.0131
+  },
+  {
+   "channel_group": "Direct",
+   "users": 64109,
+   "buyers": 846,
+   "revenue_usd": 71806.0,
+   "buyer_rate": 0.0132
+  },
+  {
+   "channel_group": "Obfuscated",
+   "users": 50001,
+   "buyers": 744,
+   "revenue_usd": 64218.0,
+   "buyer_rate": 0.0149
+  },
+  {
+   "channel_group": "Referral",
+   "users": 25257,
+   "buyers": 341,
+   "revenue_usd": 26705.0,
+   "buyer_rate": 0.0135
+  },
+  {
+   "channel_group": "Self-referral",
+   "users": 14763,
+   "buyers": 265,
+   "revenue_usd": 22764.0,
+   "buyer_rate": 0.018
+  },
+  {
+   "channel_group": "Paid Search",
+   "users": 14282,
+   "buyers": 181,
+   "revenue_usd": 15554.0,
+   "buyer_rate": 0.0127
+  }
+ ],
+ "orders_total": {
+  "orders": 4466,
+  "buyers": 3713,
+  "revenue_usd": 308830.0
+ }
+}

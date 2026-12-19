@@ -1,0 +1,6 @@
+{"_source": "BigQuery console query on bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_* (20201101-20210131), run 2026-12-18 by GrowthIQ; scanned 1.14 GB",
+ "n_events": 4295584, "n_users": 270154, "n_sessions": 360129, "first_date": "20201101", "last_date": "20210131",
+ "n_event_types": 17, "n_session_start": 354970, "n_view_item": 386068, "n_add_to_cart": 58543, "n_begin_checkout": 38757,
+ "n_add_payment_info": 13899, "n_purchase": 5692, "n_distinct_txn": 4452, "n_buyers": 4419, "purchase_revenue_usd_sum": 362165.0,
+ "n_purchase_null_rev": 0, "n_purchase_no_txn": 906, "pct_null_session_id": 0.0, "pct_placeholder_source": 0.3352,
+ "pct_placeholder_medium": 0.2122, "pct_missing_device": 0.0, "pct_missing_country": 0.0075}

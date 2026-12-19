@@ -1,0 +1,8 @@
+test,failures,status
+info: item revenue vs order revenue gap (USD; obfuscation),79,INFO
+cohort: users active in their cohort week = all users,0,PASS
+funnel/channel: inner joins to dim_channel + dim_device keep every session,0,PASS
+product: order_items revenue by product sums to order_items total (cents),0,PASS
+rfm: monetary sums to order revenue (cents),0,PASS
+rfm: one row per buyer,0,PASS
+rfm: scores within range / segment not null,0,PASS

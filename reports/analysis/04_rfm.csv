@@ -1,0 +1,7 @@
+rfm_segment,buyers,buyer_share,avg_recency_days,avg_orders,avg_revenue,revenue,revenue_share
+"At risk, high value",695,0.1872,62.4,1.0,144.63,100517.0,0.3255
+"New, high value",441,0.1188,25.4,1.0,128.46,56649.0,0.1834
+Hibernating,1293,0.3482,62.8,1.0,35.71,46172.0,0.1495
+"Loyal, lapsing",241,0.0649,59.5,2.65,178.86,43106.0,0.1396
+Champions,199,0.0536,31.3,2.79,168.36,33504.0,0.1085
+"New, low value",844,0.2273,27.8,1.0,34.22,28882.0,0.0935
