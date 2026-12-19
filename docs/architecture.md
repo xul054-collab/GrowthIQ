@@ -18,7 +18,7 @@ flowchart LR
   end
 
   subgraph S3["展示与建模"]
-    PBI["Power BI 星型模型<br/>~50 个 DAX 度量值 · 4 页报表"]
+    PBI["Power BI 星型模型<br/>59 个 DAX 度量值 · 4 页报表"]
     ML["Python：会话购买预测<br/>按时间切分 · 防泄漏 · LightGBM"]
   end
 

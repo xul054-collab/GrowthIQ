@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "9839bd1271bf4e2a8faf",
+  "position": {
+    "x": 24,
+    "y": 508,
+    "z": 5000,
+    "height": 190,
+    "width": 600,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "A strict funnel ordered by event time (sql/bigquery/analysis/01b) confirms the biggest losses are reaching a product page and adding to cart. 4,848 purchasing sessions vs 4,466 orders: 804 sessions have purchase events without a transaction ID; 236 sessions hold 422 extra orders.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#5D5753"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

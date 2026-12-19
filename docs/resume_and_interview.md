@@ -7,7 +7,7 @@
 
 - Built a **BigQuery star schema** (4 fact tables, 6 dimensions, RFM mart) from 4.3M raw GA4 e-commerce events using CTEs, window functions and `ARRAY_AGG`/`UNNEST`; enforced quality with **35 automated data tests** (PK, FK, source reconciliation), catching a channel mis-attribution bug that affected 65K sessions.
 - Wrote **SQL funnel, cohort-retention, repeat-purchase, RFM, channel and Pareto analyses**; found that 79% of sessions never reach a product page and that "at-risk high-value" customers (19% of buyers) generate **33% of revenue**, prioritizing a win-back segment.
-- Designed a **Power BI semantic model** (~50 DAX measures incl. Wilson confidence intervals, `USERELATIONSHIP` cohorts and time intelligence), with every measure reconciled to SQL results.
+- Designed a **Power BI semantic model** (59 DAX measures incl. Wilson confidence intervals, `USERELATIONSHIP` cohorts and time intelligence), with every measure reconciled to SQL results.
 - Analyzed a **1.4M-user randomized ad experiment** (Criteo): SRM and balance checks, CIs, MDE/power, and IV (CACE) estimates; detected pooled-test confounding with a propensity model and used **doubly robust AIPW**, finding the unadjusted estimate about 43% above the adjusted one (visits +0.72 pp, 95% CI 0.63–0.80).
 - Built **uplift models** (S/T-learner, LightGBM) evaluated on a held-out test set (Qini 0.090 vs 0.015 random); targeting the top 10% of users captured ~84% of incremental visits.
 - Developed a **leakage-safe purchase-propensity model** with an out-of-time split and unit-tested history features; PR-AUC 0.067 vs 0.030 baseline, with the top 10% of sessions capturing 55% of purchases (5.5× lift).
@@ -15,7 +15,7 @@
 ## 2. 简历条目（中文版）
 - 基于 430 万条 GA4 原始事件，用 BigQuery SQL（CTE、窗口函数、ARRAY_AGG/UNNEST）搭建**星型数据模型**（4 张事实表、6 张维度表、RFM 主题表），编写 **35 项自动化数据测试**，发现并修复了影响 6.5 万个会话的渠道归因错误。
 - 用 SQL 完成漏斗、Cohort 留存、复购、RFM、渠道和帕累托分析：79% 的会话没有进入商品页；“高价值、即将流失”的客户只占买家的 19%，却贡献了 **33% 的收入**，据此确定了召回的优先人群。
-- 搭建 **Power BI 语义模型**（约 50 个 DAX 度量值，包含 Wilson 置信区间、USERELATIONSHIP 和时间智能），所有度量值都和 SQL 结果逐项核对一致。
+- 搭建 **Power BI 语义模型**（59 个 DAX 度量值，包含 Wilson 置信区间、USERELATIONSHIP 和时间智能），所有度量值都和 SQL 结果逐项核对一致。
 - 分析 **140 万用户的随机广告实验**（Criteo）：完成 SRM 和平衡检验、置信区间、MDE、工具变量（CACE）分析；用倾向得分模型发现多个实验拼接带来的混杂，用**双重稳健 AIPW** 修正后，访问提升为 +0.72 个百分点 [0.63, 0.80]；未调整的估计比它高约 43%，提示需要考虑样本构成与潜在混杂。
 - 构建 **Uplift 模型**（S/T-learner + LightGBM），在独立测试集上 Qini 达到 0.090（随机投放为 0.015）；只投放前 10% 的用户，就能拿到约 84% 的增量访问。
 - 构建**严格防止泄漏的会话购买预测模型**：按时间切分，历史特征有单元测试保护；PR-AUC 0.067（基线 0.030），前 10% 的会话覆盖 55% 的购买（Lift 5.5 倍）。

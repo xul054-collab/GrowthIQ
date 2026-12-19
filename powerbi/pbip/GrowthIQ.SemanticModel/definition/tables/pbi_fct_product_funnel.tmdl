@@ -1,0 +1,84 @@
+table pbi_fct_product_funnel
+	lineageTag: f526c525-7079-45a2-854f-db08afcd4e9e
+
+	column month_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 78894df9-193e-4aa5-b425-e1f30e487d0f
+		summarizeBy: none
+		sourceColumn: month_date_key
+
+		annotation SummarizationSetBy = User
+
+	column product_key
+		dataType: string
+		lineageTag: 74b6f644-a985-4a5c-afc8-e7bce5098a28
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = User
+
+	column funnel_step
+		dataType: string
+		lineageTag: 6b8e84c1-4d94-47c0-8abc-7ee215acdc07
+		summarizeBy: none
+		sourceColumn: funnel_step
+
+		annotation SummarizationSetBy = User
+
+	column funnel_step_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8510b0cf-2ad2-4bc1-b7bb-6ccf38c78620
+		summarizeBy: none
+		sourceColumn: funnel_step_order
+
+		annotation SummarizationSetBy = User
+
+	column n_event_items
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0ce4c9cd-da44-4a31-8bc4-2a8990fdc463
+		summarizeBy: none
+		sourceColumn: n_event_items
+
+		annotation SummarizationSetBy = User
+
+	column n_users
+		dataType: int64
+		formatString: #,0
+		lineageTag: b1795103-85a4-452b-bc2a-eec56eef813a
+		summarizeBy: none
+		sourceColumn: n_users
+
+		annotation SummarizationSetBy = User
+
+	column quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 69cf0e0d-5d78-4c59-9d6e-d5ea6e450884
+		summarizeBy: none
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = User
+
+	column item_revenue_usd
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: 597566ed-3302-4004-a673-1f30478865fb
+		summarizeBy: none
+		sourceColumn: item_revenue_usd
+
+		annotation SummarizationSetBy = User
+
+	partition pbi_fct_product_funnel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.Decompress(File.Contents(DataFolder & "pbi_fct_product_funnel.csv.gz"), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"month_date_key", Int64.Type}, {"product_key", type text}, {"funnel_step", type text}, {"funnel_step_order", Int64.Type}, {"n_event_items", Int64.Type}, {"n_users", Int64.Type}, {"quantity", Int64.Type}, {"item_revenue_usd", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

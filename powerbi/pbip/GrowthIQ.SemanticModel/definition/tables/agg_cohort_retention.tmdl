@@ -1,0 +1,79 @@
+table agg_cohort_retention
+	lineageTag: efa472b0-0ed5-401e-b09f-05e49a0061ce
+
+	column cohort_week
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6462adb7-5c14-415f-93d9-5ef942db278a
+		summarizeBy: none
+		sourceColumn: cohort_week
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column week_offset
+		dataType: int64
+		formatString: 0
+		lineageTag: ae139c45-ce9c-4145-a992-a548f953c365
+		summarizeBy: none
+		sourceColumn: week_offset
+
+		annotation SummarizationSetBy = User
+
+	column activity_week
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 231309c1-48d0-40e4-8e34-31b9d0899461
+		summarizeBy: none
+		sourceColumn: activity_week
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column active_users
+		dataType: int64
+		formatString: #,0
+		lineageTag: d61c5774-884c-40e1-9c56-401544c5797e
+		summarizeBy: none
+		sourceColumn: active_users
+
+		annotation SummarizationSetBy = User
+
+	column cohort_size
+		dataType: int64
+		formatString: #,0
+		lineageTag: 705aeea5-53f8-4150-a253-32151d0cee9c
+		summarizeBy: none
+		sourceColumn: cohort_size
+
+		annotation SummarizationSetBy = User
+
+	column retention
+		dataType: double
+		lineageTag: 39a2aa91-581b-4670-a28a-dcf0d049596f
+		summarizeBy: none
+		sourceColumn: retention
+
+		annotation SummarizationSetBy = User
+
+	column is_partial_cohort
+		dataType: boolean
+		lineageTag: c7afcc04-e673-4ad9-a150-a2de4e790739
+		summarizeBy: none
+		sourceColumn: is_partial_cohort
+
+		annotation SummarizationSetBy = User
+
+	partition agg_cohort_retention = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.Decompress(File.Contents(DataFolder & "agg_cohort_retention.csv.gz"), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"cohort_week", type date}, {"week_offset", Int64.Type}, {"activity_week", type date}, {"active_users", Int64.Type}, {"cohort_size", Int64.Type}, {"retention", type number}, {"is_partial_cohort", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -129,6 +129,19 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
   </div>
 </div></section>
 
+<style>.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px;margin-top:22px}.shots figure{margin:0}.shots a{display:block;border:1px solid var(--line)}.shots img{display:block;width:100%;height:auto}.shots figcaption{font-size:13px;color:var(--soft);margin-top:8px}</style>
+<section class="band" id="powerbi"><div class="wrap">
+  <h2>Power BI 成品报表：四页，数字与 SQL 结果一致</h2>
+  <p class="lede">在 Power BI Desktop 中完成的四页报表：增长总览、转化漏斗、留存与用户分层、渠道与商品分析。语义模型包含 10 张数据表、星型关系和59 个 DAX 度量值；卡片数字与 BigQuery SQL 的结果逐项核对一致（会话 360,129，订单 4,466，收入 $308,830）。</p>
+  <div class="shots">
+    <figure><a href="img/powerbi/01_growth_overview.png"><img src="img/powerbi/01_growth_overview.png" alt="Power BI 增长总览页：会话、用户、订单、收入、转化率和客单价卡片，每日会话折线图，月度收入柱状图" loading="lazy" width="1082" height="602"></a><figcaption>1 增长总览：日期、设备、渠道切片器</figcaption></figure>
+    <figure><a href="img/powerbi/02_conversion_funnel.png"><img src="img/powerbi/02_conversion_funnel.png" alt="Power BI 转化漏斗页：六步漏斗图，分设备的步骤转化表，分渠道的会话转化率条形图" loading="lazy" width="1082" height="602"></a><figcaption>2 转化漏斗：开放口径漏斗，分设备、分渠道转化</figcaption></figure>
+    <figure><a href="img/powerbi/03_retention_customers.png"><img src="img/powerbi/03_retention_customers.png" alt="Power BI 留存页：按周新用户留存矩阵，RFM 分层的买家占比与收入占比" loading="lazy" width="1082" height="602"></a><figcaption>3 留存与用户分层：周留存矩阵、RFM、复购率</figcaption></figure>
+    <figure><a href="img/powerbi/04_channel_product.png"><img src="img/powerbi/04_channel_product.png" alt="Power BI 渠道与商品页：带 Wilson 置信区间的渠道质量表，商品类别收入树状图，前 15 商品收入条形图" loading="lazy" width="1082" height="602"></a><figcaption>4 渠道与商品：Wilson 置信区间、品类与商品收入</figcaption></figure>
+  </div>
+  <p class="note">项目文件（PBIP：TMDL 语义模型 + PBIR 报表定义）在仓库的 <code>powerbi/pbip/</code>，由 <code>powerbi/build_pbip.py</code> 生成；数据文件不随仓库分发，按 README 从 BigQuery 导出后刷新即可。数据中没有广告成本，所以报表不展示 ROI。</p>
+</div></section>
+
 <section class="band" id="experiment"><div class="wrap">
   <h2>检查都通过的随机实验，调整前后的估计仍差 43%</h2>
   <p class="lede">Criteo 实验通过了常规检查：处理组占比 85.0%，与设计的 85% 一致（SRM 检验 p = 0.998），所有协变量的 |SMD| 都不超过 0.047。但交叉拟合的倾向得分模型仍能微弱地区分两组（AUC 0.509）：这份公开数据拼接了多个广告实验，访问率越高的人群，处理组占比也越高。调整后，广告对访问的效应从 +1.03 pp 降到 +0.72 pp：未经调整的估计比调整后高约 43%，提示需要考虑样本构成与潜在混杂因素，但这并不能证明真实偏差恰好是 43%。</p>
@@ -200,7 +213,7 @@ $('flow').innerHTML=[
  ['事实表','360,129 个会话 · 4,466 笔订单 · 13,228 行订单商品'],
  ['维度表','270,154 个用户 · 1,393 个商品 · 246 个渠道'],
  ['数据测试','主键、外键、非空、与源表对账'],
- ['Power BI','10 张表 · 约 50 个 DAX 度量值 · 4 页报表']
+ ['Power BI','10 张表 · 59 个 DAX 度量值 · 4 页报表']
 ].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 
 const fun=[['会话',360129,360129],['浏览商品',77020,77020],['加购',15188,15167],['开始结账',11106,5416],['填写支付',6815,3831],['购买',4848,2834]];

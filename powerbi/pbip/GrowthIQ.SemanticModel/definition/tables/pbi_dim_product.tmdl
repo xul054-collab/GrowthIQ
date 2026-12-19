@@ -1,0 +1,55 @@
+table pbi_dim_product
+	lineageTag: e38602a6-ea25-4272-9fd9-9634b9d0c9e8
+
+	column product_key
+		dataType: string
+		lineageTag: 9764f898-adc8-4dd2-a7c3-a9d25ba66ca5
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = User
+
+	column item_name
+		dataType: string
+		lineageTag: eceebd44-df03-4b84-9d3e-ad7c563f082a
+		summarizeBy: none
+		sourceColumn: item_name
+
+		annotation SummarizationSetBy = User
+
+	column item_category
+		dataType: string
+		lineageTag: 414fef6e-71d8-4041-80cf-20157dfbd52a
+		summarizeBy: none
+		sourceColumn: item_category
+
+		annotation SummarizationSetBy = User
+
+	column item_brand
+		dataType: string
+		lineageTag: c4ec0b13-a40f-4789-9de2-e343a973ac72
+		summarizeBy: none
+		sourceColumn: item_brand
+
+		annotation SummarizationSetBy = User
+
+	column avg_price_usd
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: 3d30d898-11a8-4fb6-a2ba-7122a8251225
+		summarizeBy: none
+		sourceColumn: avg_price_usd
+
+		annotation SummarizationSetBy = User
+
+	partition pbi_dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.Decompress(File.Contents(DataFolder & "pbi_dim_product.csv.gz"), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"product_key", type text}, {"item_name", type text}, {"item_category", type text}, {"item_brand", type text}, {"avg_price_usd", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

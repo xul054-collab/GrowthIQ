@@ -1,0 +1,97 @@
+table pbi_fct_order_items
+	lineageTag: e41626bf-a27b-43f6-95ff-8a62eeff3f54
+
+	column order_item_key
+		dataType: string
+		lineageTag: 59d05a22-f7c1-423f-9025-ee2302a1a845
+		summarizeBy: none
+		sourceColumn: order_item_key
+
+		annotation SummarizationSetBy = User
+
+	column order_key
+		dataType: string
+		lineageTag: 4cbda9f0-fab0-442f-8a00-0d2dc43b19ec
+		summarizeBy: none
+		sourceColumn: order_key
+
+		annotation SummarizationSetBy = User
+
+	column product_key
+		dataType: string
+		lineageTag: 61580e2b-cf42-4a1f-a35d-fc9f9c381649
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = User
+
+	column user_key
+		dataType: string
+		lineageTag: 75b45a8d-a9c9-4cdd-b9ab-2740ca098eba
+		summarizeBy: none
+		sourceColumn: user_key
+
+		annotation SummarizationSetBy = User
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b59117b-f3b0-40e4-9cfa-ee177be8933f
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column channel_key
+		dataType: string
+		lineageTag: ad3e9ae5-1dc4-41b1-964c-00ba445b03ff
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = User
+
+	column device_key
+		dataType: string
+		lineageTag: 1717667d-a0ee-4f26-a861-f4f232b895d2
+		summarizeBy: none
+		sourceColumn: device_key
+
+		annotation SummarizationSetBy = User
+
+	column geo_key
+		dataType: string
+		lineageTag: 956e0bc7-a3de-4fd3-8bad-ed0764a07079
+		summarizeBy: none
+		sourceColumn: geo_key
+
+		annotation SummarizationSetBy = User
+
+	column quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2c665e02-31ee-43e5-87a6-49b4ad96f991
+		summarizeBy: none
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = User
+
+	column item_revenue_usd
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: 4c43f4e4-aae9-4957-a957-8e38a1393b68
+		summarizeBy: none
+		sourceColumn: item_revenue_usd
+
+		annotation SummarizationSetBy = User
+
+	partition pbi_fct_order_items = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.Decompress(File.Contents(DataFolder & "pbi_fct_order_items.csv.gz"), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"order_item_key", type text}, {"order_key", type text}, {"product_key", type text}, {"user_key", type text}, {"date_key", Int64.Type}, {"channel_key", type text}, {"device_key", type text}, {"geo_key", type text}, {"quantity", Int64.Type}, {"item_revenue_usd", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

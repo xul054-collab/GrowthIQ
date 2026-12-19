@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder", "pbi_fct_sessions", "pbi_fct_orders", "pbi_fct_order_items", "pbi_fct_product_funnel", "pbi_dim_user", "pbi_dim_date", "pbi_dim_channel", "pbi_dim_product", "pbi_dim_device", "pbi_dim_geo", "funnel_steps", "agg_cohort_retention"]
+
+ref table pbi_fct_sessions
+ref table pbi_fct_orders
+ref table pbi_fct_order_items
+ref table pbi_fct_product_funnel
+ref table pbi_dim_user
+ref table pbi_dim_date
+ref table pbi_dim_channel
+ref table pbi_dim_product
+ref table pbi_dim_device
+ref table pbi_dim_geo
+ref table funnel_steps
+ref table agg_cohort_retention
+ref table _Measures
+
+ref cultureInfo en-US

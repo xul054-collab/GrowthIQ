@@ -1,0 +1,170 @@
+table pbi_fct_sessions
+	lineageTag: a5da8fb7-6c4e-48fc-a523-6aa791a246cb
+
+	column session_key
+		dataType: string
+		lineageTag: 485e46c4-85f3-4dd9-9c76-a48c6190576d
+		summarizeBy: none
+		sourceColumn: session_key
+
+		annotation SummarizationSetBy = User
+
+	column user_key
+		dataType: string
+		lineageTag: 19000ada-8292-41be-b2d7-c19a7e5d8f5d
+		summarizeBy: none
+		sourceColumn: user_key
+
+		annotation SummarizationSetBy = User
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0280bc4f-838f-491a-9ffc-0369ed55ebc8
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column channel_key
+		dataType: string
+		lineageTag: 5845d68a-51f2-4aa3-a713-aca2ad32b650
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = User
+
+	column device_key
+		dataType: string
+		lineageTag: 803705c1-1910-46af-870d-b45daa9fbb1a
+		summarizeBy: none
+		sourceColumn: device_key
+
+		annotation SummarizationSetBy = User
+
+	column geo_key
+		dataType: string
+		lineageTag: 101867d4-8f35-499d-b476-22162a9393e4
+		summarizeBy: none
+		sourceColumn: geo_key
+
+		annotation SummarizationSetBy = User
+
+	column ga_session_number
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2393630a-a997-4c1d-82cd-84c0aa92276d
+		summarizeBy: none
+		sourceColumn: ga_session_number
+
+		annotation SummarizationSetBy = User
+
+	column is_first_session
+		dataType: int64
+		formatString: #,0
+		lineageTag: 840fac17-91ac-4e76-820d-aeae9adc7783
+		summarizeBy: none
+		sourceColumn: is_first_session
+
+		annotation SummarizationSetBy = User
+
+	column duration_sec
+		dataType: double
+		lineageTag: 96850018-2ada-4fc6-ace0-661789cc1411
+		summarizeBy: none
+		sourceColumn: duration_sec
+
+		annotation SummarizationSetBy = User
+
+	column n_events
+		dataType: int64
+		formatString: #,0
+		lineageTag: 55e72545-83f0-4b6c-a42a-aa77d1f6e6db
+		summarizeBy: none
+		sourceColumn: n_events
+
+		annotation SummarizationSetBy = User
+
+	column n_page_views
+		dataType: int64
+		formatString: #,0
+		lineageTag: 39849888-bc33-4e7d-a4d3-3e56625003b3
+		summarizeBy: none
+		sourceColumn: n_page_views
+
+		annotation SummarizationSetBy = User
+
+	column has_view_item
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6b2ad736-35ba-4bb2-b5d7-95996aae8dba
+		summarizeBy: none
+		sourceColumn: has_view_item
+
+		annotation SummarizationSetBy = User
+
+	column has_add_to_cart
+		dataType: int64
+		formatString: #,0
+		lineageTag: f15bf58f-efd5-4529-ab69-1047ff68935e
+		summarizeBy: none
+		sourceColumn: has_add_to_cart
+
+		annotation SummarizationSetBy = User
+
+	column has_begin_checkout
+		dataType: int64
+		formatString: #,0
+		lineageTag: 81fcb797-3800-4ab8-8901-cbaf40232894
+		summarizeBy: none
+		sourceColumn: has_begin_checkout
+
+		annotation SummarizationSetBy = User
+
+	column has_add_payment_info
+		dataType: int64
+		formatString: #,0
+		lineageTag: d3f13d39-43f3-402b-b9ce-4cdbb638e76d
+		summarizeBy: none
+		sourceColumn: has_add_payment_info
+
+		annotation SummarizationSetBy = User
+
+	column has_purchase
+		dataType: int64
+		formatString: #,0
+		lineageTag: 60127fa6-66fa-464b-a716-63cdffeb8424
+		summarizeBy: none
+		sourceColumn: has_purchase
+
+		annotation SummarizationSetBy = User
+
+	column n_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 042c6651-c07a-4209-b7d9-75b57a25baeb
+		summarizeBy: none
+		sourceColumn: n_orders
+
+		annotation SummarizationSetBy = User
+
+	column revenue_usd
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: dc51ca31-9161-4519-89a2-df0768e08789
+		summarizeBy: none
+		sourceColumn: revenue_usd
+
+		annotation SummarizationSetBy = User
+
+	partition pbi_fct_sessions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.Decompress(File.Contents(DataFolder & "pbi_fct_sessions.csv.gz"), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"session_key", type text}, {"user_key", type text}, {"date_key", Int64.Type}, {"channel_key", type text}, {"device_key", type text}, {"geo_key", type text}, {"ga_session_number", Int64.Type}, {"is_first_session", Int64.Type}, {"duration_sec", type number}, {"n_events", Int64.Type}, {"n_page_views", Int64.Type}, {"has_view_item", Int64.Type}, {"has_add_to_cart", Int64.Type}, {"has_begin_checkout", Int64.Type}, {"has_add_payment_info", Int64.Type}, {"has_purchase", Int64.Type}, {"n_orders", Int64.Type}, {"revenue_usd", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

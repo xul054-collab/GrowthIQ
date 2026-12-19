@@ -1,0 +1,39 @@
+table funnel_steps
+	lineageTag: c1a5067e-f696-4891-8b47-e6b76c5135b3
+
+	column step_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ef82f3e-614e-43e2-9431-164e3c89cfa3
+		summarizeBy: none
+		sourceColumn: step_order
+
+		annotation SummarizationSetBy = User
+
+	column step
+		dataType: string
+		lineageTag: 888d2cc4-5ed6-4b02-84eb-4acb4a3a55d2
+		summarizeBy: none
+		sourceColumn: step
+
+		annotation SummarizationSetBy = User
+
+	column step_label
+		dataType: string
+		lineageTag: 5c2a0e56-ef2d-47a5-81d9-4149660ffd52
+		summarizeBy: none
+		sourceColumn: step_label
+
+		annotation SummarizationSetBy = User
+
+	partition funnel_steps = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.Decompress(File.Contents(DataFolder & "funnel_steps.csv.gz"), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"step_order", Int64.Type}, {"step", type text}, {"step_label", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

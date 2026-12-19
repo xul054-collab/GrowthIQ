@@ -1,0 +1,309 @@
+table _Measures
+	lineageTag: 520dc44d-dc7c-4b23-ba03-18716753f6e1
+
+	measure Sessions = COUNTROWS ( pbi_fct_sessions )
+		formatString: #,0
+		displayFolder: 1 Traffic
+		lineageTag: 0b3fd1b5-feac-4445-828e-a1ace86d17b8
+
+	measure Users = DISTINCTCOUNT ( pbi_fct_sessions[user_key] )
+		formatString: #,0
+		displayFolder: 1 Traffic
+		lineageTag: 62c25edc-9351-418e-ab29-e5d1d21ad6a5
+
+	measure 'New Users' = CALCULATE ( COUNTROWS ( pbi_dim_user ), USERELATIONSHIP ( pbi_dim_user[first_seen_date_key], pbi_dim_date[date_key] ) )
+		formatString: #,0
+		displayFolder: 1 Traffic
+		lineageTag: 3eb14d5d-d060-4fa6-8bd8-eb660be9c276
+
+	measure 'First Session Share' = DIVIDE ( CALCULATE ( [Sessions], pbi_fct_sessions[is_first_session] = 1 ), [Sessions] )
+		formatString: 0.00%
+		displayFolder: 1 Traffic
+		lineageTag: 7eb64b64-e5fa-4d76-b661-3616b825203b
+
+	measure 'Avg Session Duration (sec)' = AVERAGE ( pbi_fct_sessions[duration_sec] )
+		formatString: #,0.0
+		displayFolder: 1 Traffic
+		lineageTag: 1bfd65f9-3d95-4f19-b6a3-b252d783e220
+
+	measure 'Pages per Session' = DIVIDE ( SUM ( pbi_fct_sessions[n_page_views] ), [Sessions] )
+		formatString: 0.00
+		displayFolder: 1 Traffic
+		lineageTag: b59dccc4-4d47-4f71-909a-356330350882
+
+	measure 'Sessions with View' = CALCULATE ( [Sessions], pbi_fct_sessions[has_view_item] = 1 )
+		formatString: #,0
+		displayFolder: 2 Funnel
+		lineageTag: 6f1aee2e-41b2-4816-a44e-b6852e92aabd
+
+	measure 'Sessions with Add to Cart' = CALCULATE ( [Sessions], pbi_fct_sessions[has_add_to_cart] = 1 )
+		formatString: #,0
+		displayFolder: 2 Funnel
+		lineageTag: 4ff9c62b-3a16-46c8-a710-e30cc87a6ca2
+
+	measure 'Sessions with Checkout' = CALCULATE ( [Sessions], pbi_fct_sessions[has_begin_checkout] = 1 )
+		formatString: #,0
+		displayFolder: 2 Funnel
+		lineageTag: d2568194-6913-49c3-9084-10f2e2f1bfc2
+
+	measure 'Sessions with Payment Info' = CALCULATE ( [Sessions], pbi_fct_sessions[has_add_payment_info] = 1 )
+		formatString: #,0
+		displayFolder: 2 Funnel
+		lineageTag: 86262387-3d51-4c27-961c-1aa2130e9c91
+
+	measure 'Purchasing Sessions' = CALCULATE ( [Sessions], pbi_fct_sessions[has_purchase] = 1 )
+		formatString: #,0
+		displayFolder: 2 Funnel
+		lineageTag: f3ac5495-c1a8-4f29-bb12-9b82fa513558
+
+	measure 'View Rate' = DIVIDE ( [Sessions with View], [Sessions] )
+		formatString: 0.00%
+		displayFolder: 2 Funnel
+		lineageTag: 43f8e204-b676-45f9-b4c3-f1dc0556cae7
+
+	measure 'Add to Cart Rate' = DIVIDE ( [Sessions with Add to Cart], [Sessions] )
+		formatString: 0.00%
+		displayFolder: 2 Funnel
+		lineageTag: ac72d91c-4ca1-4412-b861-46fb046f77e0
+
+	measure 'Session Conversion Rate' = DIVIDE ( [Purchasing Sessions], [Sessions] )
+		formatString: 0.00%
+		displayFolder: 2 Funnel
+		lineageTag: d3ffce1a-3ad4-478c-9496-09924b22b020
+
+	measure 'View to Cart' = DIVIDE ( [Sessions with Add to Cart], [Sessions with View] )
+		formatString: 0.00%
+		displayFolder: 2 Funnel
+		lineageTag: a93d04e9-0cfb-4955-afce-6f7e3aaa1be3
+
+	measure 'Cart to Checkout' = DIVIDE ( [Sessions with Checkout], [Sessions with Add to Cart] )
+		formatString: 0.00%
+		displayFolder: 2 Funnel
+		lineageTag: d514df2e-37c0-416a-a3b9-ad8e05ed6204
+
+	measure 'Checkout to Purchase' = DIVIDE ( [Purchasing Sessions], [Sessions with Checkout] )
+		formatString: 0.00%
+		displayFolder: 2 Funnel
+		lineageTag: 13bbd0ce-0a93-4df9-a50e-0bcd5182e40e
+
+	measure 'Funnel Sessions' = SWITCH ( SELECTEDVALUE ( funnel_steps[step_order] ), 0, [Sessions], 1, [Sessions with View], 2, [Sessions with Add to Cart], 3, [Sessions with Checkout], 4, [Sessions with Payment Info], 5, [Purchasing Sessions] )
+		formatString: #,0
+		displayFolder: 2 Funnel
+		lineageTag: ee5db7b1-61d1-4a18-bd0a-7e891e127b21
+
+	measure 'Funnel % of Sessions' = DIVIDE ( [Funnel Sessions], [Sessions] )
+		formatString: 0.00%
+		displayFolder: 2 Funnel
+		lineageTag: ddc35573-32da-45be-baf9-230189b890f4
+
+	measure 'CVR CI Low' = VAR n = [Sessions] VAR p = [Session Conversion Rate] VAR z = 1.96 RETURN IF ( n > 0, ( p + z ^ 2 / ( 2 * n ) - z * SQRT ( p * ( 1 - p ) / n + z ^ 2 / ( 4 * n ^ 2 ) ) ) / ( 1 + z ^ 2 / n ) )
+		formatString: 0.00%
+		displayFolder: 2 Funnel
+		lineageTag: c5b6f284-49f4-45b5-9dbc-5f3b73359b1b
+
+	measure 'CVR CI High' = VAR n = [Sessions] VAR p = [Session Conversion Rate] VAR z = 1.96 RETURN IF ( n > 0, ( p + z ^ 2 / ( 2 * n ) + z * SQRT ( p * ( 1 - p ) / n + z ^ 2 / ( 4 * n ^ 2 ) ) ) / ( 1 + z ^ 2 / n ) )
+		formatString: 0.00%
+		displayFolder: 2 Funnel
+		lineageTag: 43abfc27-d2a3-4ec5-bef1-48c16027d639
+
+	measure Orders = COUNTROWS ( pbi_fct_orders )
+		formatString: #,0
+		displayFolder: 3 Revenue
+		lineageTag: 36f5051e-9000-400d-8493-9909d117bfec
+
+	measure Revenue = SUM ( pbi_fct_orders[revenue_usd] )
+		formatString: \$#,0
+		displayFolder: 3 Revenue
+		lineageTag: b080c5a3-33ed-447f-a599-51f4d362f05b
+
+	measure Buyers = DISTINCTCOUNT ( pbi_fct_orders[user_key] )
+		formatString: #,0
+		displayFolder: 3 Revenue
+		lineageTag: 4b14980a-8bc1-48cc-9621-48ced576353b
+
+	measure AOV = DIVIDE ( [Revenue], [Orders] )
+		formatString: \$#,0.00
+		displayFolder: 3 Revenue
+		lineageTag: 8a77b7c9-504b-458b-af34-4beb0e85bb52
+
+	measure 'Revenue per Session' = DIVIDE ( [Revenue], [Sessions] )
+		formatString: \$#,0.00
+		displayFolder: 3 Revenue
+		lineageTag: cd4cd7e8-6e93-4f88-98cf-a8f4e61c065d
+
+	measure 'Revenue per User' = DIVIDE ( [Revenue], [Users] )
+		formatString: \$#,0.00
+		displayFolder: 3 Revenue
+		lineageTag: b3930956-a894-411f-b5c2-e1a2a08f0dd7
+
+	measure 'Revenue Share' = DIVIDE ( [Revenue], CALCULATE ( [Revenue], REMOVEFILTERS ( pbi_dim_channel ) ) )
+		formatString: 0.00%
+		displayFolder: 3 Revenue
+		lineageTag: 6aebf881-d115-4755-a2f0-18961fb7172b
+
+	measure 'Repeat Buyers' = CALCULATE ( [Buyers], pbi_fct_orders[order_no] >= 2 )
+		formatString: #,0
+		displayFolder: 4 Repeat
+		lineageTag: 28289adf-c22c-4838-8f4b-71fcfa273763
+
+	measure 'Repeat Rate' = DIVIDE ( [Repeat Buyers], [Buyers] )
+		formatString: 0.00%
+		displayFolder: 4 Repeat
+		lineageTag: 068f25dd-47b8-4822-a29c-7622e0e5f1b6
+
+	measure 'Next-day Repeat Buyers' = CALCULATE ( [Buyers], pbi_fct_orders[order_no] = 2, pbi_fct_orders[days_since_prev_order] >= 1 )
+		formatString: #,0
+		displayFolder: 4 Repeat
+		lineageTag: 3a4d7d27-a49e-4b18-9085-e047a6eae80c
+
+	measure 'Next-day Repeat Rate' = DIVIDE ( [Next-day Repeat Buyers], [Buyers] )
+		formatString: 0.00%
+		displayFolder: 4 Repeat
+		lineageTag: 4b2b50e9-683a-4147-aae5-11ae1107f666
+
+	measure 'Revenue Prev Week' = CALCULATE ( [Revenue], DATEADD ( pbi_dim_date[date], -7, DAY ) )
+		formatString: \$#,0
+		displayFolder: 5 Time
+		lineageTag: 1e9a0fa0-fafb-4e66-86a6-08e33d84d558
+
+	measure 'Revenue WoW %' = DIVIDE ( [Revenue] - [Revenue Prev Week], [Revenue Prev Week] )
+		formatString: 0.00%
+		displayFolder: 5 Time
+		lineageTag: 428f0947-a4cd-4e41-930b-33a9c90a5395
+
+	measure 'Sessions Prev Week' = CALCULATE ( [Sessions], DATEADD ( pbi_dim_date[date], -7, DAY ) )
+		formatString: #,0
+		displayFolder: 5 Time
+		lineageTag: 60a1ed9c-ce55-4710-ad00-f5dae5f958e0
+
+	measure 'Sessions WoW %' = DIVIDE ( [Sessions] - [Sessions Prev Week], [Sessions Prev Week] )
+		formatString: 0.00%
+		displayFolder: 5 Time
+		lineageTag: 49d0973b-f992-49f5-9201-960f2a86a914
+
+	measure 'Revenue Prev Month' = CALCULATE ( [Revenue], DATEADD ( pbi_dim_date[date], -1, MONTH ) )
+		formatString: \$#,0
+		displayFolder: 5 Time
+		lineageTag: f9fdf2b2-8935-43df-ad6c-80381ae6bb39
+
+	measure 'Revenue MoM %' = DIVIDE ( [Revenue] - [Revenue Prev Month], [Revenue Prev Month] )
+		formatString: 0.00%
+		displayFolder: 5 Time
+		lineageTag: 09c1e90d-5feb-404d-82dd-1c1604921c85
+
+	measure 'Revenue MTD' = TOTALMTD ( [Revenue], pbi_dim_date[date] )
+		formatString: \$#,0
+		displayFolder: 5 Time
+		lineageTag: 45598775-b473-49bd-8c0e-80e42f15a5ea
+
+	measure 'Revenue Rolling 7D' = CALCULATE ( [Revenue], DATESINPERIOD ( pbi_dim_date[date], MAX ( pbi_dim_date[date] ), -7, DAY ) )
+		formatString: \$#,0
+		displayFolder: 5 Time
+		lineageTag: a8c639ae-3e27-4f21-b118-f52ab91e8916
+
+	measure 'Cohort Active Users' = SUM ( agg_cohort_retention[active_users] )
+		formatString: #,0
+		displayFolder: 6 Cohort
+		lineageTag: eda3a561-7987-4802-bb10-0a9cfbdc9f83
+
+	measure 'Cohort Size' = SUM ( agg_cohort_retention[cohort_size] )
+		formatString: #,0
+		displayFolder: 6 Cohort
+		lineageTag: d7769e9f-37d6-4d1e-8dc3-62d58301757b
+
+	measure 'Retention %' = DIVIDE ( [Cohort Active Users], [Cohort Size] )
+		formatString: 0.00%
+		displayFolder: 6 Cohort
+		lineageTag: a4d77afa-5410-47ce-ac91-15ce19e0efa8
+
+	measure 'Retention % (full cohorts)' = CALCULATE ( [Retention %], agg_cohort_retention[is_partial_cohort] = FALSE () )
+		formatString: 0.0%
+		displayFolder: 6 Cohort
+		lineageTag: ec9a9e3f-9b1a-4035-9d00-5e959768c533
+
+	measure 'RFM Buyers' = CALCULATE ( COUNTROWS ( pbi_dim_user ), pbi_dim_user[is_buyer] = 1 )
+		formatString: #,0
+		displayFolder: 7 RFM
+		lineageTag: d5621c9e-b80e-4bc3-83ba-40d8d5a43b89
+
+	measure 'RFM Revenue' = CALCULATE ( SUM ( pbi_dim_user[lifetime_revenue_usd] ), pbi_dim_user[is_buyer] = 1 )
+		formatString: \$#,0
+		displayFolder: 7 RFM
+		lineageTag: 0013dd46-0cbd-439a-b61d-75198b5693fe
+
+	measure 'RFM Revenue Share' = DIVIDE ( [RFM Revenue], CALCULATE ( [RFM Revenue], REMOVEFILTERS ( pbi_dim_user[rfm_segment] ) ) )
+		formatString: 0.0%
+		displayFolder: 7 RFM
+		lineageTag: b8f1b8de-f0ea-40f3-a6dc-347562705973
+
+	measure 'RFM Buyer Share' = DIVIDE ( [RFM Buyers], CALCULATE ( [RFM Buyers], REMOVEFILTERS ( pbi_dim_user[rfm_segment] ) ) )
+		formatString: 0.0%
+		displayFolder: 7 RFM
+		lineageTag: 880227b3-8d2a-4bf8-9afe-4a9bbe2108ca
+
+	measure 'Avg Recency (days)' = CALCULATE ( AVERAGE ( pbi_dim_user[recency_days] ), pbi_dim_user[is_buyer] = 1 )
+		formatString: #,0.0
+		displayFolder: 7 RFM
+		lineageTag: 22a5f568-2695-477d-977c-3b38316217ec
+
+	measure 'Product Revenue' = SUM ( pbi_fct_order_items[item_revenue_usd] )
+		formatString: \$#,0
+		displayFolder: 8 Product
+		lineageTag: 0b2871ca-a0c7-4c54-b08e-b8ba09b7c0ab
+
+	measure 'Units Sold' = SUM ( pbi_fct_order_items[quantity] )
+		formatString: #,0
+		displayFolder: 8 Product
+		lineageTag: 1d58a8a1-bf58-4a7c-ba6e-a01ed55d2f8b
+
+	measure 'Product Orders' = DISTINCTCOUNT ( pbi_fct_order_items[order_key] )
+		formatString: #,0
+		displayFolder: 8 Product
+		lineageTag: efc044a0-9ea1-4fb5-8ba3-0c6abc8491cc
+
+	measure 'Product Revenue Rank' = IF ( HASONEVALUE ( pbi_dim_product[product_key] ), RANKX ( ALLSELECTED ( pbi_dim_product[product_key] ), [Product Revenue], , DESC, DENSE ) )
+		formatString: 0
+		displayFolder: 8 Product
+		lineageTag: 0f736b78-d9c4-4581-b78c-ff8b7ba18bf4
+
+	measure 'Top 15 Product Revenue' = VAR r = RANKX ( ALLSELECTED ( pbi_dim_product[item_name] ), [Product Revenue], , DESC, DENSE ) RETURN IF ( HASONEVALUE ( pbi_dim_product[item_name] ) && r <= 15, [Product Revenue] )
+		formatString: \$#,0
+		displayFolder: 8 Product
+		lineageTag: 7f2e4642-b963-4884-8366-e47757a71dfa
+
+	measure 'Category Revenue Share' = DIVIDE ( [Product Revenue], CALCULATE ( [Product Revenue], REMOVEFILTERS ( pbi_dim_product ) ) )
+		formatString: 0.0%
+		displayFolder: 8 Product
+		lineageTag: 7b0a424e-df46-45c1-93fb-cc2ebf395fa8
+
+	measure 'Cumulative Revenue Share' = VAR CurrentRevenue = [Product Revenue] VAR AllProducts = ADDCOLUMNS ( ALLSELECTED ( pbi_dim_product[product_key] ), "@rev", [Product Revenue] ) VAR Cumulative = SUMX ( FILTER ( AllProducts, [@rev] >= CurrentRevenue ), [@rev] ) RETURN IF ( CurrentRevenue > 0, DIVIDE ( Cumulative, SUMX ( AllProducts, [@rev] ) ) )
+		formatString: 0.0%
+		displayFolder: 8 Product
+		lineageTag: c7a995f4-21ed-4835-b0c2-45bdf0323600
+
+	measure 'Products Sold' = CALCULATE ( DISTINCTCOUNT ( pbi_fct_order_items[product_key] ), pbi_fct_order_items[item_revenue_usd] > 0 )
+		formatString: #,0
+		displayFolder: 8 Product
+		lineageTag: b6e207af-f76c-4dc4-a190-86a303e084ed
+
+	measure 'Products for 80% of Revenue (ties counted)' = VAR t = ADDCOLUMNS ( VALUES ( pbi_dim_product[product_key] ), "@rev", [Product Revenue] ) VAR total = SUMX ( t, [@rev] ) RETURN COUNTROWS ( FILTER ( t, VAR r = [@rev] RETURN r > 0 && SUMX ( FILTER ( t, [@rev] > r ), [@rev] ) < 0.8 * total ) )
+		formatString: #,0
+		displayFolder: 8 Product
+		lineageTag: c2ba9add-3c93-47e3-a439-a6a9b5a9ef69
+
+	measure 'Add to Cart Events' = CALCULATE ( SUM ( pbi_fct_product_funnel[n_event_items] ), pbi_fct_product_funnel[funnel_step] = "add_to_cart" )
+		formatString: #,0
+		displayFolder: 8 Product
+		lineageTag: b320418a-0db1-4937-926c-8a8c984e39c9
+
+	column Value
+		isHidden
+		formatString: 0
+		lineageTag: 2d7841e7-987d-42d7-8fa0-f5684410ba7f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = {0}

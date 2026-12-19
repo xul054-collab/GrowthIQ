@@ -1,0 +1,124 @@
+table pbi_dim_date
+	lineageTag: ea9bfe5d-7458-4c13-84cc-11818b700eaf
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b6b56c91-9ee7-4f28-bf76-91b57d091195
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isKey
+		lineageTag: 2445d71e-aaad-4628-9afe-21aae825f0fd
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: b7e7a569-0e83-497f-8e4b-ee741bcfbb15
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: f8739a15-1927-4e17-9cf9-121686791e76
+		summarizeBy: none
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = User
+
+	column year_month
+		dataType: string
+		lineageTag: a46d2038-8a57-4513-91b7-d8f429788a99
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = User
+
+	column month_name
+		dataType: string
+		lineageTag: b0d25d17-4f4f-449e-9f2b-f28517b5e1f9
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = User
+
+	column week_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 82c53750-9f72-4a64-ab1c-95c8f0cc95e8
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column iso_week
+		dataType: int64
+		formatString: 0
+		lineageTag: bc23943b-e340-4975-a16d-25e38a5be391
+		summarizeBy: none
+		sourceColumn: iso_week
+
+		annotation SummarizationSetBy = User
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f7f57a2-4a07-4395-bd53-df9c38eac25e
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = User
+
+	column day_name
+		dataType: string
+		lineageTag: cb6dc45f-3b7e-4812-a5a7-787cb59cf719
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = User
+
+	column is_weekend
+		dataType: int64
+		formatString: #,0
+		lineageTag: 44ea546a-bcfd-4ec2-b150-efb32091774f
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = User
+
+	column retail_event
+		dataType: string
+		lineageTag: f9556baf-40a7-4a68-b3e0-f0492d841d57
+		summarizeBy: none
+		sourceColumn: retail_event
+
+		annotation SummarizationSetBy = User
+
+	partition pbi_dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.Decompress(File.Contents(DataFolder & "pbi_dim_date.csv.gz"), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date_key", Int64.Type}, {"date", type date}, {"year", Int64.Type}, {"month_num", Int64.Type}, {"year_month", type text}, {"month_name", type text}, {"week_start", type date}, {"iso_week", Int64.Type}, {"day_of_week", Int64.Type}, {"day_name", type text}, {"is_weekend", Int64.Type}, {"retail_event", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

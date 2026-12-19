@@ -1,0 +1,106 @@
+table pbi_fct_orders
+	lineageTag: 91a0438e-9f6c-46f4-a1c5-56ebe775be84
+
+	column order_key
+		dataType: string
+		lineageTag: da47854d-86f3-44af-931b-f1f774809fbd
+		summarizeBy: none
+		sourceColumn: order_key
+
+		annotation SummarizationSetBy = User
+
+	column user_key
+		dataType: string
+		lineageTag: 8b10e4c7-a3ff-4027-97b3-c3b544016f66
+		summarizeBy: none
+		sourceColumn: user_key
+
+		annotation SummarizationSetBy = User
+
+	column session_key
+		dataType: string
+		lineageTag: b909c868-ac95-4b66-9ccf-d65a53e27ff7
+		summarizeBy: none
+		sourceColumn: session_key
+
+		annotation SummarizationSetBy = User
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f6b759e-6293-42c6-9ecf-c23fc783a780
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column channel_key
+		dataType: string
+		lineageTag: b904fea3-bac0-45d8-9d8e-442307a04673
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = User
+
+	column device_key
+		dataType: string
+		lineageTag: 53590a20-3c1c-4414-ae6d-56b2eba068a9
+		summarizeBy: none
+		sourceColumn: device_key
+
+		annotation SummarizationSetBy = User
+
+	column geo_key
+		dataType: string
+		lineageTag: 95620678-bfba-4223-89b0-afc3ba4146ec
+		summarizeBy: none
+		sourceColumn: geo_key
+
+		annotation SummarizationSetBy = User
+
+	column revenue_usd
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: ea72a690-3fdf-4fdc-8235-b7af98eed91f
+		summarizeBy: none
+		sourceColumn: revenue_usd
+
+		annotation SummarizationSetBy = User
+
+	column total_item_quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 305d2e32-6dea-4fed-a1e9-e90440c3a855
+		summarizeBy: none
+		sourceColumn: total_item_quantity
+
+		annotation SummarizationSetBy = User
+
+	column order_no
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4ab7eb74-0481-4fc1-9893-e54eccbdd47d
+		summarizeBy: none
+		sourceColumn: order_no
+
+		annotation SummarizationSetBy = User
+
+	column days_since_prev_order
+		dataType: double
+		lineageTag: 6c823451-16d6-4861-bf35-e4a009ea6890
+		summarizeBy: none
+		sourceColumn: days_since_prev_order
+
+		annotation SummarizationSetBy = User
+
+	partition pbi_fct_orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.Decompress(File.Contents(DataFolder & "pbi_fct_orders.csv.gz"), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"order_key", type text}, {"user_key", type text}, {"session_key", type text}, {"date_key", Int64.Type}, {"channel_key", type text}, {"device_key", type text}, {"geo_key", type text}, {"revenue_usd", Currency.Type}, {"total_item_quantity", Int64.Type}, {"order_no", Int64.Type}, {"days_since_prev_order", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

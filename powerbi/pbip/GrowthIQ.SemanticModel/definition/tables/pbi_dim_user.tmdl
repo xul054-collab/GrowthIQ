@@ -1,0 +1,156 @@
+table pbi_dim_user
+	lineageTag: c9cd9a45-9c10-4b6c-856f-a720014547f1
+
+	column user_key
+		dataType: string
+		lineageTag: be3ff9db-a0c8-4e3e-bccc-77bfeb25f5e6
+		summarizeBy: none
+		sourceColumn: user_key
+
+		annotation SummarizationSetBy = User
+
+	column first_seen_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 21158cd4-b61f-4e3d-9405-9c3347d3e6be
+		summarizeBy: none
+		sourceColumn: first_seen_date_key
+
+		annotation SummarizationSetBy = User
+
+	column cohort_week
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c9213805-e0cf-44ae-88c8-0d38d2f94ed2
+		summarizeBy: none
+		sourceColumn: cohort_week
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 55fe90f1-8028-4dc8-88a1-ef9b44d75d9f
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column first_device
+		dataType: string
+		lineageTag: 00abfcae-0824-4f46-a172-9f76ac1b474a
+		summarizeBy: none
+		sourceColumn: first_device
+
+		annotation SummarizationSetBy = User
+
+	column first_country
+		dataType: string
+		lineageTag: d27e6b32-e0a5-4aa6-9c52-1b6106e2a1f4
+		summarizeBy: none
+		sourceColumn: first_country
+
+		annotation SummarizationSetBy = User
+
+	column first_user_channel_group
+		dataType: string
+		lineageTag: 97f4c879-c135-4d2b-aa3f-86d1343f3ef8
+		summarizeBy: none
+		sourceColumn: first_user_channel_group
+
+		annotation SummarizationSetBy = User
+
+	column n_sessions
+		dataType: int64
+		formatString: #,0
+		lineageTag: f0d37e66-9783-46a6-a56f-e02a8c13bb6d
+		summarizeBy: none
+		sourceColumn: n_sessions
+
+		annotation SummarizationSetBy = User
+
+	column n_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8f3c2826-33ce-425a-86ee-7e068913e7a6
+		summarizeBy: none
+		sourceColumn: n_orders
+
+		annotation SummarizationSetBy = User
+
+	column lifetime_revenue_usd
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: 8c67410e-6f6b-4499-9523-668976c76c33
+		summarizeBy: none
+		sourceColumn: lifetime_revenue_usd
+
+		annotation SummarizationSetBy = User
+
+	column is_buyer
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6b8c52ed-93de-4507-8256-997412402856
+		summarizeBy: none
+		sourceColumn: is_buyer
+
+		annotation SummarizationSetBy = User
+
+	column recency_days
+		dataType: double
+		lineageTag: d8df4fb8-86ed-4b56-9ff5-83beae1a38e5
+		summarizeBy: none
+		sourceColumn: recency_days
+
+		annotation SummarizationSetBy = User
+
+	column r_score
+		dataType: int64
+		formatString: #,0
+		lineageTag: b6e1dec5-f418-4433-8788-90393439dff2
+		summarizeBy: none
+		sourceColumn: r_score
+
+		annotation SummarizationSetBy = User
+
+	column f_score
+		dataType: int64
+		formatString: #,0
+		lineageTag: b45a5429-7cbd-4d5d-a235-15176c01cfa3
+		summarizeBy: none
+		sourceColumn: f_score
+
+		annotation SummarizationSetBy = User
+
+	column m_score
+		dataType: int64
+		formatString: #,0
+		lineageTag: 11ee4552-37c5-4dcb-a978-133cb7188ec4
+		summarizeBy: none
+		sourceColumn: m_score
+
+		annotation SummarizationSetBy = User
+
+	column rfm_segment
+		dataType: string
+		lineageTag: 8f0529ca-11ae-44a3-8147-e262fc779f2c
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+		annotation SummarizationSetBy = User
+
+	partition pbi_dim_user = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.Decompress(File.Contents(DataFolder & "pbi_dim_user.csv.gz"), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"user_key", type text}, {"first_seen_date_key", Int64.Type}, {"cohort_week", type date}, {"cohort_month", type date}, {"first_device", type text}, {"first_country", type text}, {"first_user_channel_group", type text}, {"n_sessions", Int64.Type}, {"n_orders", Int64.Type}, {"lifetime_revenue_usd", Currency.Type}, {"is_buyer", Int64.Type}, {"recency_days", type number}, {"r_score", Int64.Type}, {"f_score", Int64.Type}, {"m_score", Int64.Type}, {"rfm_segment", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

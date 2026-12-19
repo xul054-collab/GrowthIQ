@@ -30,12 +30,22 @@
 - 真正看到广告的效应（工具变量 / CACE）：访问率 +20.3 pp；处理组中只有 3.6% 的人实际看到广告。
 - **Uplift 建模**（60/20/20 切分，测试集只评估一次）：S-learner 的 Qini 为 0.090 [0.072, 0.109]，随机为 0.015。只投预测 uplift 最高的 10% 用户，就能拿到约 **84% 的增量访问**（IPW 修正），盈亏平衡门槛约降到全量投放的 1/8。
 
+## Power BI 报表
+在 Power BI Desktop 中基于 GA4 星型模型完成的四页报表（10 张表，59 个 DAX 度量值）。所有卡片数字都与 BigQuery SQL 的结果一致，见 [`powerbi/expected_values.md`](powerbi/expected_values.md)。
+
+| | |
+|---|---|
+| ![增长总览](reports/powerbi/01_growth_overview.png) | ![转化漏斗](reports/powerbi/02_conversion_funnel.png) |
+| ![留存与用户分层](reports/powerbi/03_retention_customers.png) | ![渠道与商品](reports/powerbi/04_channel_product.png) |
+
+项目文件在 [`powerbi/pbip/`](powerbi/pbip)（PBIP 格式：TMDL 语义模型 + PBIR 报表定义），由 [`powerbi/build_pbip.py`](powerbi/build_pbip.py) 生成。打开方法：把 `pbi_*` 表导出到 `powerbi/data/`，运行 `python powerbi/build_pbip.py <输出文件夹> "<输出文件夹>\data\"`（会生成报表和压缩后的数据），在 Power BI Desktop 中打开 `GrowthIQ.pbip`，点“刷新”。数据文件和 `.pbix` 不放进仓库。
+
 ## 架构
 详见 [`docs/architecture.md`](docs/architecture.md)。
 ```
 GA4 公共数据 ─► BigQuery 清洗层 ─► 星型模型（4 张事实表、6 张维度表、RFM 主题表）─► 35 项数据测试
                                 ├─► 6 类分析 SQL ─► reports/analysis
-                                └─► pbi_* 导出表 ─► Power BI（约 50 个 DAX 度量值，4 页报表）
+                                └─► pbi_* 导出表 ─► Power BI（59 个 DAX 度量值，4 页报表）
                                                  └─► Python 会话购买预测模型
 Criteo 公共数据 ─► Python A/B 分析（SRM、平衡检验、ITT、MDE、CACE、AIPW）─► Uplift 模型
 ```
@@ -45,7 +55,7 @@ Criteo 公共数据 ─► Python A/B 分析（SRM、平衡检验、ITT、MDE、
 sql/bigquery/models/     00 初始化（UDF）· 10 清洗层 · 20 事实表 · 30 维度表 · 40 RFM · 50 Power BI 导出
 sql/bigquery/tests/      35 项数据测试（行数、唯一、非空、外键、对账）
 sql/bigquery/analysis/   漏斗 · Cohort 留存 · 复购 · RFM · 渠道（Wilson 区间）· 商品（帕累托）· 检查
-powerbi/                 DAX 度量值 · 模型关系与字段类型 · 4 页搭建指南 · 验收数值
+powerbi/                 PBIP 项目（pbip/）及生成脚本 · DAX 度量值 · 模型关系 · 搭建指南 · 验收数值
 scripts/20-21            Criteo 实验分析与 Uplift 建模
 scripts/30               GA4 会话购买预测（按时间切分，防泄漏测试）
 tests/                   pytest：实验统计 + 防泄漏（8 个测试）

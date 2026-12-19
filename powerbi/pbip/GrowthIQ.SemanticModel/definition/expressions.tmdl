@@ -1,0 +1,4 @@
+expression DataFolder = "C:\path\to\GrowthIQ\powerbi\pbip\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a8517c88-50a7-456f-a475-09d9f4b5ace7
+
+	annotation PBI_ResultType = Text

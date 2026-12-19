@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "GrowthIQ"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d9c01019-c122-424c-8e81-2d0d5e142c45"
+  }
+}

@@ -1,0 +1,76 @@
+relationship ebfeaef9-c96f-43eb-b743-2c86692be51a
+	fromColumn: pbi_fct_sessions.date_key
+	toColumn: pbi_dim_date.date_key
+
+relationship a996d905-2f34-4540-a0e7-001d55526190
+	fromColumn: pbi_fct_orders.date_key
+	toColumn: pbi_dim_date.date_key
+
+relationship 6438c672-6683-453e-bfac-51f3bc22339d
+	fromColumn: pbi_fct_order_items.date_key
+	toColumn: pbi_dim_date.date_key
+
+relationship 4272670e-35d3-4043-97cd-ce6a289d6762
+	fromColumn: pbi_fct_product_funnel.month_date_key
+	toColumn: pbi_dim_date.date_key
+
+relationship cf26b700-1d63-4351-af57-84e42ad5f3a5
+	fromColumn: pbi_fct_sessions.user_key
+	toColumn: pbi_dim_user.user_key
+
+relationship 1d6c423f-e57a-41d4-b1aa-61cf439b1b63
+	fromColumn: pbi_fct_orders.user_key
+	toColumn: pbi_dim_user.user_key
+
+relationship 4e16c91e-46bd-45c6-a0ec-1ad0cc5af6d6
+	fromColumn: pbi_fct_order_items.user_key
+	toColumn: pbi_dim_user.user_key
+
+relationship 8496b09e-aab5-409e-97c5-e2bbc5332c05
+	fromColumn: pbi_fct_sessions.channel_key
+	toColumn: pbi_dim_channel.channel_key
+
+relationship dbed5e57-d107-4f5b-b4c8-430d787754b9
+	fromColumn: pbi_fct_sessions.device_key
+	toColumn: pbi_dim_device.device_key
+
+relationship b6759d44-7d50-4e68-8116-b17f43f4c2c9
+	fromColumn: pbi_fct_sessions.geo_key
+	toColumn: pbi_dim_geo.geo_key
+
+relationship bca2fc64-bd5c-4d67-ac5e-d479cb010cd8
+	fromColumn: pbi_fct_orders.channel_key
+	toColumn: pbi_dim_channel.channel_key
+
+relationship 012cafa8-04e1-4422-8188-0562749a0bfd
+	fromColumn: pbi_fct_orders.device_key
+	toColumn: pbi_dim_device.device_key
+
+relationship 255612e0-98e9-46aa-b589-dbe3c4b9129a
+	fromColumn: pbi_fct_orders.geo_key
+	toColumn: pbi_dim_geo.geo_key
+
+relationship 658ba7eb-d9d2-4f1d-a9e3-90b87efe9949
+	fromColumn: pbi_fct_order_items.channel_key
+	toColumn: pbi_dim_channel.channel_key
+
+relationship ba939026-31fd-4f14-b649-5e5753b18c86
+	fromColumn: pbi_fct_order_items.device_key
+	toColumn: pbi_dim_device.device_key
+
+relationship 53a61b65-e0e2-498a-9099-a3ae028ef430
+	fromColumn: pbi_fct_order_items.geo_key
+	toColumn: pbi_dim_geo.geo_key
+
+relationship 31918b2b-3831-4232-a764-988ce9946c35
+	fromColumn: pbi_fct_order_items.product_key
+	toColumn: pbi_dim_product.product_key
+
+relationship c40a0f76-318a-4bb6-b2a0-01119b67800f
+	fromColumn: pbi_fct_product_funnel.product_key
+	toColumn: pbi_dim_product.product_key
+
+relationship acaf2059-a11a-433c-a79d-5ed5b9521741
+	isActive: false
+	fromColumn: pbi_dim_user.first_seen_date_key
+	toColumn: pbi_dim_date.date_key

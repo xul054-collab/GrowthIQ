@@ -1,0 +1,70 @@
+table pbi_dim_channel
+	lineageTag: ec65fb57-03c4-4d0d-aebc-007a4cfe533f
+
+	column channel_key
+		dataType: string
+		lineageTag: f7bb9ca8-8f09-44a2-a855-7d74047b9450
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = User
+
+	column source_raw
+		dataType: string
+		lineageTag: a9caaf0c-e77b-406f-9ae0-e15e9243c330
+		summarizeBy: none
+		sourceColumn: source_raw
+
+		annotation SummarizationSetBy = User
+
+	column medium_raw
+		dataType: string
+		lineageTag: 8324b6af-0145-4307-89c0-d896f609eaff
+		summarizeBy: none
+		sourceColumn: medium_raw
+
+		annotation SummarizationSetBy = User
+
+	column source
+		dataType: string
+		lineageTag: 23527d2d-7f2a-4d67-9f5d-b0eca21ac165
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	column medium
+		dataType: string
+		lineageTag: 177514bc-77fc-4156-a326-ace89b1f6b2e
+		summarizeBy: none
+		sourceColumn: medium
+
+		annotation SummarizationSetBy = User
+
+	column channel_group
+		dataType: string
+		lineageTag: 1a5c38d3-4ea8-474c-adce-50aa83afbf0f
+		summarizeBy: none
+		sourceColumn: channel_group
+
+		annotation SummarizationSetBy = User
+
+	column is_obfuscated
+		dataType: boolean
+		lineageTag: be0a4837-ca9c-4645-8902-6d678c2d9f9f
+		summarizeBy: none
+		sourceColumn: is_obfuscated
+
+		annotation SummarizationSetBy = User
+
+	partition pbi_dim_channel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.Decompress(File.Contents(DataFolder & "pbi_dim_channel.csv.gz"), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"channel_key", type text}, {"source_raw", type text}, {"medium_raw", type text}, {"source", type text}, {"medium", type text}, {"channel_group", type text}, {"is_obfuscated", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

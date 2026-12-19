@@ -8,3 +8,5 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 *.pbix.bak
+powerbi/pbip/data/
+*.pbix
