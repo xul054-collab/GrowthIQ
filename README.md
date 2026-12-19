@@ -16,7 +16,7 @@ SQL data modeling in BigQuery, a Power BI semantic model, causal inference on a 
 
 ## Key findings
 **GA4 (SQL + Power BI + ML)**
-- **Funnel**: 78.6% of sessions never open a product page and 80% of product viewers never add to cart → the upper funnel is the bigger lever than checkout. 46% of checkouts happen in a *later* session than the add-to-cart, so session-level funnels understate cart value.
+- **Funnel**: 78.6% of sessions never open a product page and 80% of product viewers never add to cart → the upper funnel is the bigger lever than checkout. A strict funnel ordered by event time confirms the drop-off points (session level: view 21.4% → cart 19.7% → checkout 35.7% → payment 70.7% → purchase 74.0%). Only 5,416 of the 11,106 open-funnel checkout sessions viewed and carted earlier in the same session, so many checkouts rely on earlier sessions (or on obfuscated events).
 - **Retention**: week-1 retention of December (holiday) cohorts is 2.5–3.3% vs 5.1–6.7% for November cohorts — holiday acquisition looks like one-off gift buying.
 - **Repeat purchase**: headline repeat rate 11.9%, but 58% of "second orders" are placed the same day; next-day-or-later repeat rate is **5.0%**.
 - **RFM**: "At-risk, high-value" buyers are 18.7% of buyers but **32.6% of revenue** (62 days since last order) → first win-back target.
@@ -25,7 +25,7 @@ SQL data modeling in BigQuery, a Power BI semantic model, causal inference on a 
 
 **Criteo (causal inference)**
 - Valid randomization (no sample-ratio mismatch, p = 0.998), but a cross-fitted propensity model (AUC 0.509) reveals the file pools several tests, so the naive difference in means is biased.
-- Doubly robust **AIPW** effect: visits **+0.72 pp [0.63, 0.80]** (+19%), conversions **+0.10 pp [0.08, 0.12]** (+52%). The naive estimate (+1.03 pp) overstates the effect by ~40%.
+- Doubly robust **AIPW** effect: visits **+0.72 pp [0.63, 0.80]** (+19%), conversions **+0.10 pp [0.08, 0.12]** (+52%). The unadjusted estimate (+1.03 pp) is about 43% higher than the AIPW-adjusted one (+0.72 pp), which points to sample composition and possible confounding; it does not prove the true bias is exactly 43%. Criteo states that the public file is anonymized and non-uniformly sub-sampled so that the original incrementality level cannot be deduced; these effects describe the public sample only.
 - Effect of actually being exposed (IV / CACE): +20.3 pp on visits — exposure is only 3.6% of the treated group.
 - **Uplift modeling** (60/20/20 split, test scored once): S-learner Qini 0.090 [0.072, 0.109] vs 0.015 random. Targeting the top 10% by predicted uplift captures **~84% of incremental visits** (IPW-adjusted), lowering the break-even value per visit roughly 8×.
 

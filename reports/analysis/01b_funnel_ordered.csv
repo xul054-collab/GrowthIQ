@@ -1,0 +1,13 @@
+level,step_order,step,n,share_of_start,step_conversion
+session,0,start,360129,1.0,
+session,1,view_item,77020,0.2139,0.2139
+session,2,add_to_cart,15167,0.0421,0.1969
+session,3,begin_checkout,5416,0.015,0.3571
+session,4,add_payment_info,3831,0.0106,0.7073
+session,5,purchase,2834,0.0079,0.7398
+user,0,start,270154,1.0,
+user,1,view_item,61252,0.2267,0.2267
+user,2,add_to_cart,12538,0.0464,0.2047
+user,3,begin_checkout,5034,0.0186,0.4015
+user,4,add_payment_info,3568,0.0132,0.7088
+user,5,purchase,2856,0.0106,0.8004

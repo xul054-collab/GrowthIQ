@@ -100,9 +100,10 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 </style>
 <section class="band" id="ga4"><div class="wrap">
   <h2>The funnel leaks at the top, not at checkout</h2>
-  <p class="lede">Of 360,129 sessions, only 21.4% ever open a product page, and 80% of those never add to cart. Once checkout starts, most sessions reach a purchase. 46% of checkouts happen in a later session than the add-to-cart, so session funnels understate the cart.</p>
+  <p class="lede">Of 360,129 sessions, only 21.4% ever open a product page, and 80% of those never add to cart. A strict funnel ordered by event time gives the same answer: the biggest losses are reaching a product page and adding to cart. Only 5,416 of the 11,106 open-funnel checkout sessions viewed and carted earlier in the same session, so many checkouts rely on earlier sessions.</p>
   <div class="rows" id="funnel"></div>
-  <p class="note">Open funnel: a session counts at a step if the step happened in it. Nov 1, 2020 – Jan 31, 2021. Conversion by device: desktop 1.32%, mobile 1.39%, tablet 1.30%.</p>
+  <div class="key"><span>Open funnel: the step happened in the session</span><span class="a">Strict funnel: steps in event-time order within one session</span></div>
+  <p class="note">Nov 1, 2020 – Jan 31, 2021. <b>Why 4,848 purchasing sessions but 4,466 orders</b>: 4,044 of those sessions hold at least one valid order; in the other 804 the purchase events carry no transaction ID and cannot become orders. The 4,466 orders are those 4,044 sessions plus 422 extra orders from 236 sessions with several orders. Google notes the sample is obfuscated, with limited internal consistency. Conversion by device: desktop 1.32%, mobile 1.39%, tablet 1.30%.</p>
 
   <div class="two">
     <div>
@@ -122,10 +123,10 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 </div></section>
 
 <section class="band" id="experiment"><div class="wrap">
-  <h2>A clean randomization still hid a 40% bias</h2>
-  <p class="lede">The Criteo test passes the usual checks: an 85.0% treatment share against an 85% design (SRM p = 0.998), and every covariate within |SMD| 0.047. But a cross-fitted propensity model still separated the groups slightly (AUC 0.509): the public file pools several campaigns, and the treated share rises where visit rates are high. Adjusting for that shrinks the effect on visits.</p>
+  <h2>Clean checks, yet the unadjusted lift runs 43% above the adjusted one</h2>
+  <p class="lede">The Criteo test passes the usual checks: an 85.0% treatment share against an 85% design (SRM p = 0.998), and every covariate within |SMD| 0.047. But a cross-fitted propensity model still separated the groups slightly (AUC 0.509): the public file pools several campaigns, and the treated share rises where visit rates are high. Adjusting for it moves the visit effect from +1.03 pp to +0.72 pp: the unadjusted estimate is about 43% higher, which points to sample composition and possible confounding, without proving the true bias is exactly 43%.</p>
   <div class="rows" id="est"></div>
-  <p class="note">Effect on visit rate in percentage points, 95% CI. Control visit rate 3.82%. AIPW: cross-fitted LightGBM propensity and outcome models, 5 folds. Conversions: +0.10 pp [0.08, 0.12] after adjustment (+52%).</p>
+  <p class="note">Effect on visit rate in percentage points, 95% CI. Control visit rate 3.82%. AIPW: cross-fitted LightGBM propensity and outcome models, 5 folds. Conversions: +0.10 pp [0.08, 0.12] after adjustment (+52%). Criteo states the public file is anonymized and non-uniformly sub-sampled, so the original incrementality level cannot be recovered; these effects describe the public sample only.</p>
   <div class="figs" id="exfigs" style="margin-top:28px"></div>
 </div></section>
 
@@ -195,8 +196,8 @@ $('flow').innerHTML=[
  ['Power BI','10 tables · ~50 DAX measures · 4 pages']
 ].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 
-const fun=[['Sessions',360129],['Viewed product',77020],['Added to cart',15188],['Began checkout',11106],['Payment info',6815],['Purchased',4848]];
-$('funnel').innerHTML=fun.map(([s,n],i)=>`<div class="row"><span>${s}</span><div class="bar${i===1?' a':''}" style="width:${Math.max(n/fun[0][1]*100,.6)}%"></div><em>${n.toLocaleString('en-US')} · ${pct(n/fun[0][1])}</em></div>`).join('');
+const fun=[['Sessions',360129,360129],['Viewed product',77020,77020],['Added to cart',15188,15167],['Began checkout',11106,5416],['Payment info',6815,3831],['Purchased',4848,2834]];
+$('funnel').innerHTML=fun.map(([s,o,k])=>`<div class="row"><span>${s}</span><div class="pair"><div style="width:${Math.max(o/fun[0][1]*100,.6)}%;background:var(--mute)"></div><div style="width:${Math.max(k/fun[0][1]*100,.6)}%;background:var(--acc)"></div></div><em>${o.toLocaleString('en-US')} · ${k.toLocaleString('en-US')}</em></div>`).join('');
 
 const ch=[['Referral',3.89,3.66,4.12],['Self-referral',2.53,2.40,2.66],['Organic search',1.61,1.54,1.69],['Obfuscated',1.00,0.90,1.12],['Direct',0.81,0.72,0.91],['Paid search',0.61,0.46,0.81],['Affiliates',0.15,0.04,0.55]];
 const cmax=4.5;
