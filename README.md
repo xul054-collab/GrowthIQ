@@ -1,5 +1,7 @@
 # GrowthIQ — User Growth & Marketing Experiment Analytics
 
+**English** · [中文](README.zh-CN.md)
+
 An end-to-end analytics portfolio project on two real public datasets, built for **Business / Data / Growth Analyst** roles.
 SQL data modeling in BigQuery, a Power BI semantic model, causal inference on a 1.4M-user ad experiment, and a leakage-safe conversion model.
 
@@ -10,7 +12,7 @@ SQL data modeling in BigQuery, a Power BI semantic model, causal inference on a 
 | **GA4 e-commerce** | Google Analytics 4 obfuscated sample (Google Merchandise Store), BigQuery public dataset · 4.30M events · 360K sessions · 270K users · Nov 2020 – Jan 2021 | Where do shoppers drop off? Which channels and customers drive revenue? Can we spot buyers when a session starts? |
 | **Criteo ad experiment** | Criteo Uplift v2 (AdKDD @ KDD 2018), 10% sample · 1.40M users · 85/15 randomized holdout | Do ads cause incremental visits and conversions? Whom should we target? |
 
-**Live one-page report:** https://xul054-collab.github.io/GrowthIQ/ (GitHub Pages, source: `docs/index.html`) · **Management report (Chinese):** `docs/final_report.md`
+**Live one-page report:** https://xul054-collab.github.io/GrowthIQ/en.html (English) · https://xul054-collab.github.io/GrowthIQ/ (Chinese) — GitHub Pages, source `docs/en.html`, `docs/index.html` · **Management report (Chinese):** `docs/final_report.md`
 
 ## Key findings
 **GA4 (SQL + Power BI + ML)**

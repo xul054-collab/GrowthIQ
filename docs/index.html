@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GrowthIQ growth analytics</title>
-<meta name="claude:search" content="A one-page portfolio report for GrowthIQ, an analytics project on GA4 e-commerce data and a randomized Criteo ad experiment. It walks through a tested BigQuery star schema, funnel, channel and RFM findings, a causal A/B analysis with doubly robust adjustment, uplift targeting and a leakage-safe purchase model. Set like an annual report: white pages, black type and vermilion charts.">
+<title>GrowthIQ 增长分析</title>
+<meta name="claude:search" content="GrowthIQ 作品集单页报告：基于 GA4 电商数据和 Criteo 随机广告实验的分析项目。内容包括经过测试的 BigQuery 星型模型、漏斗与渠道和 RFM 发现、带双重稳健修正的 A/B 因果分析、Uplift 定向投放和防泄漏的购买预测模型。年报式排版：白底黑字配朱红色图表。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Noto+Sans+SC:wght@400;600;900&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3ede7);--soft:light-dark(#5d5753,#b3a89f);--line:light-dark(#e4dfda,#2e2420);--mute:light-dark(#d5cfc9,#3d322c);--acc:#ff4a1c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Condensed","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:900;line-height:1.15;margin:0}
 h2{font-size:clamp(30px,4.6vw,48px);max-width:22ch;margin-bottom:14px}
 p{max-width:68ch;margin:0 0 12px}
 .band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px);border-top:1px solid var(--line)}
@@ -24,10 +24,12 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 </style>
 </head>
 <body>
+<style>.lang{display:flex;justify-content:flex-end;gap:6px;padding:6px max(5vw,16px) 0;font-size:14px;font-weight:600}.lang a{padding:10px 4px}.lang span{padding:10px 4px;color:var(--soft)}</style>
+<nav class="lang"><span>中文 /</span><a href="en.html" lang="en">English</a></nav>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:end;padding:clamp(32px,6vw,80px) 0 0 max(5vw,16px);min-height:min(88vh,760px)}
-.hero h1{font-size:clamp(40px,6.4vw,84px);margin:14px 0 18px}
+.hero h1{font-size:clamp(36px,5vw,68px);margin:14px 0 18px}
 .kick{font-weight:600;font-size:15px}
 .hero .lede{max-width:46ch}
 .by{font-size:14px;color:var(--soft);margin:18px 0 clamp(24px,4vw,56px)}
@@ -40,14 +42,14 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 </style>
 <header class="hero">
   <div>
-    <div class="kick">GrowthIQ · user growth &amp; marketing experiment analytics</div>
-    <h1>Ads work, but 10% of users carry 84% of the lift</h1>
-    <p class="lede">An end-to-end analysis of two real public datasets: 4.3 million GA4 e-commerce events modeled in BigQuery, and a 1.4-million-user randomized ad experiment from Criteo. SQL, Power BI and Python, with every number reproducible from the code.</p>
-    <div class="by">Xuanyu Liu · UC San Diego · December 2026 · <a href="https://github.com/xul054-collab/GrowthIQ">Code on GitHub</a></div>
+    <div class="kick">GrowthIQ · 互联网用户增长与营销实验分析</div>
+    <h1>广告有效，但 84% 的增量来自 10% 的用户</h1>
+    <p class="lede">基于两份真实公开数据的端到端分析：在 BigQuery 中建模的 430 万条 GA4 电商事件，以及 Criteo 的 140 万用户随机广告实验。覆盖 SQL、Power BI 和 Python，每个数字都能由代码复现。</p>
+    <div class="by">Xuanyu Liu · 加州大学圣地亚哥分校 · 2026 年 12 月 · <a href="https://github.com/xul054-collab/GrowthIQ">GitHub 代码</a></div>
   </div>
   <figure style="margin:0">
-    <div class="mass" id="mass" role="img" aria-label="Observed lift in visit rate by predicted-uplift decile: decile 1 is +5.94 points, deciles 6 to 10 are near zero"></div>
-    <figcaption class="mcap"><span>Visit lift by predicted-uplift decile, 1 → 10</span><span>held-out test set · 279,592 users</span></figcaption>
+    <div class="mass" id="mass" role="img" aria-label="按预测增量分组的实际访问率提升：第 1 组为 +5.94 个百分点，第 6 至 10 组接近 0"></div>
+    <figcaption class="mcap"><span>按预测 uplift 分 10 组的访问率提升，1 → 10</span><span>独立测试集 · 279,592 名用户</span></figcaption>
   </figure>
 </header>
 
@@ -56,7 +58,7 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 .figs>div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
 .big{font-size:clamp(40px,5vw,60px)}
 .figs .big{color:var(--acc)}
-#figs .big{white-space:nowrap;font-size:clamp(36px,4.2vw,56px)}
+#figs .big{white-space:nowrap;font-size:clamp(30px,3.3vw,48px)}
 .figs p{font-size:14px;color:var(--soft);margin:6px 0 0}
 </style>
 <section class="band" style="border:0;padding-top:clamp(28px,4vw,48px)"><div class="wrap">
@@ -72,12 +74,12 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 .two h3{font-size:17px;margin:0 0 6px}
 </style>
 <section class="band" id="sql"><div class="wrap">
-  <h2>A tested star schema, not a pile of queries</h2>
-  <p class="lede">Raw GA4 events are nested and obfuscated. I flattened them once, built facts and dimensions at a stated grain, and put 35 automated tests between the model and every chart.</p>
+  <h2>经过测试的星型模型，而不是一堆零散查询</h2>
+  <p class="lede">GA4 原始事件是嵌套且经过混淆的数据。我只展开一次，按明确的粒度建立事实表和维度表，并在模型和每张图表之间设置了 35 项自动化测试。</p>
   <div class="flow" id="flow"></div>
   <div class="two">
-    <div><h3>Bug 1: a channel stitched from two events</h3><p>Taking MAX(source) and MAX(medium) separately mixed pairs across 65,446 multi-source sessions and inflated "self-referral". The session channel is now the first recorded (source, medium) pair via ARRAY_AGG … ORDER BY … LIMIT 1.</p></div>
-    <div><h3>Bug 2: tables that passed every test while empty</h3><p>The BigQuery Sandbox expires partitions after 60 days, which silently emptied the 2020 tables. The fix: clustering instead of partitioning, row-count reconciliation against the source, and a rule that a NULL test result counts as a failure.</p></div>
+    <div><h3>问题 1：渠道被两个事件拼接错了</h3><p>分别取 MAX(source) 和 MAX(medium)，会把 65,446 个多来源会话的来源和媒介拼错，并虚增“自引荐”。现在会话渠道改为第一个有记录的（来源，媒介）组合，用 ARRAY_AGG … ORDER BY … LIMIT 1 实现。</p></div>
+    <div><h3>问题 2：表是空的，测试却全部通过</h3><p>BigQuery Sandbox 会让分区 60 天后过期，2020 年的数据被悄悄清空。修复方法：用聚簇代替分区，增加与源表的行数对账，并规定测试结果为 NULL 时判为失败。</p></div>
   </div>
 </div></section>
 
@@ -97,49 +99,49 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 .key span.a::before{background:var(--acc)}
 </style>
 <section class="band" id="ga4"><div class="wrap">
-  <h2>The funnel leaks at the top, not at checkout</h2>
-  <p class="lede">Of 360,129 sessions, only 21.4% ever open a product page, and 80% of those never add to cart. Once checkout starts, most sessions reach a purchase. 46% of checkouts happen in a later session than the add-to-cart, so session funnels understate the cart.</p>
+  <h2>漏斗的流失发生在顶部，而不是结账</h2>
+  <p class="lede">360,129 个会话中，只有 21.4% 打开过商品页，其中 80% 从未加购。而一旦开始结账，大多数会话都能完成购买。另外 46% 的结账发生在比加购更晚的会话里，所以只看单个会话的漏斗会低估加购的价值。</p>
   <div class="rows" id="funnel"></div>
-  <p class="note">Open funnel: a session counts at a step if the step happened in it. Nov 1, 2020 – Jan 31, 2021. Conversion by device: desktop 1.32%, mobile 1.39%, tablet 1.30%.</p>
+  <p class="note">开放漏斗：会话中发生过某一步就计入该步。时间范围 2020-11-01 至 2021-01-31。各设备会话转化率：桌面 1.32%，手机 1.39%，平板 1.30%。</p>
 
   <div class="two">
     <div>
-      <h3>Referral converts six times better than paid search</h3>
-      <p class="note" style="margin:0">Session conversion with 95% Wilson intervals</p>
+      <h3>外部推荐的转化率是付费搜索的 6 倍</h3>
+      <p class="note" style="margin:0">会话转化率及 95% Wilson 置信区间</p>
       <div class="rows" id="chan"></div>
-      <p class="note">Email (11.7%, n = 197) is left off: its interval runs from 7.9% to 16.9%. 32% of revenue is tagged self-referral, so the store's own domain belongs on GA4's referral exclusion list. No ad cost exists in the data, so paid search is judged on traffic quality, not ROI.</p>
+      <p class="note">未列出邮件渠道（11.7%，n = 197），它的置信区间从 7.9% 到 16.9%，太宽。32% 的收入被记在“自引荐”名下，应把商店自身域名加入 GA4 的引荐排除列表。数据中没有广告成本，所以只评价付费搜索的流量质量，不评价 ROI。</p>
     </div>
     <div>
-      <h3>19% of buyers bring in 33% of revenue, and they are slipping away</h3>
-      <p class="note" style="margin:0">RFM segments as of Feb 1, 2021</p>
+      <h3>19% 的买家贡献 33% 的收入，而且正在流失</h3>
+      <p class="note" style="margin:0">RFM 分层，截至 2021-02-01</p>
       <div class="rows" id="rfm"></div>
-      <div class="key"><span>Share of buyers</span><span class="a">Share of revenue</span></div>
-      <p class="note">"At risk, high value" buyers average 62 days since their last order. December cohorts kept 2.5–3.3% of new users in week 1, versus 5.1–6.7% for November cohorts. Repeat rate is 11.9% overall, but 58% of second orders came the same day, so the next-day-or-later rate is 5.0%.</p>
+      <div class="key"><span>占买家比例</span><span class="a">占收入比例</span></div>
+      <p class="note">“高价值、即将流失”的买家平均已 62 天没有下单。12 月新用户的第 1 周留存只有 2.5–3.3%，11 月为 5.1–6.7%。整体复购率 11.9%，但 58% 的第二单与首单在同一天，隔天及以后的真实复购率为 5.0%。</p>
     </div>
   </div>
 </div></section>
 
 <section class="band" id="experiment"><div class="wrap">
-  <h2>A clean randomization still hid a 40% bias</h2>
-  <p class="lede">The Criteo test passes the usual checks: an 85.0% treatment share against an 85% design (SRM p = 0.998), and every covariate within |SMD| 0.047. But a cross-fitted propensity model still separated the groups slightly (AUC 0.509): the public file pools several campaigns, and the treated share rises where visit rates are high. Adjusting for that shrinks the effect on visits.</p>
+  <h2>随机化看似完美，仍藏着 40% 的偏差</h2>
+  <p class="lede">Criteo 实验通过了常规检查：处理组占比 85.0%，与设计的 85% 一致（SRM 检验 p = 0.998），所有协变量的 |SMD| 都不超过 0.047。但交叉拟合的倾向得分模型仍能微弱地区分两组（AUC 0.509）：这份公开数据拼接了多个广告实验，访问率越高的人群，处理组占比也越高。修正这一点后，广告对访问的效应变小了。</p>
   <div class="rows" id="est"></div>
-  <p class="note">Effect on visit rate in percentage points, 95% CI. Control visit rate 3.82%. AIPW: cross-fitted LightGBM propensity and outcome models, 5 folds. Conversions: +0.10 pp [0.08, 0.12] after adjustment (+52%).</p>
+  <p class="note">纵轴为对访问率的效应（百分点），横线为 95% 置信区间。对照组访问率 3.82%。AIPW：5 折交叉拟合的 LightGBM 倾向得分模型和结果模型。修正后，转化率提升 +0.10 pp [0.08, 0.12]（相对 +52%）。</p>
   <div class="figs" id="exfigs" style="margin-top:28px"></div>
 </div></section>
 
 <section class="band" id="uplift"><div class="wrap">
-  <h2>Targeting the top tenth captures most of the lift</h2>
-  <p class="lede">Uplift models (S-learner, T-learner, class transformation; LightGBM) were trained on 60% of users, chosen on 20%, and scored once on the last 20%. The S-learner's Qini coefficient is 0.090 [0.072, 0.109], against 0.015 for random scores.</p>
+  <h2>只投前 10% 的用户，就能拿到大部分增量</h2>
+  <p class="lede">Uplift 模型（S-learner、T-learner、Class Transformation，均基于 LightGBM）用 60% 的用户训练，在 20% 的用户上选模型，最后在剩下 20% 的用户上只评估一次。S-learner 的 Qini 系数为 0.090 [0.072, 0.109]，随机打分只有 0.015。</p>
   <div class="rows" id="capture"></div>
-  <div class="key"><span>Random targeting</span><span class="a">Targeting by predicted uplift (IPW-adjusted)</span></div>
-  <p class="note">Share of all incremental visits captured on the test set. Targeting only the top 10% cuts the break-even value per visit, relative to cost per targeted user, from 139× to 18×. The data has no cost field, so no ROI is claimed.</p>
+  <div class="key"><span>随机投放</span><span class="a">按预测 uplift 投放（IPW 修正后）</span></div>
+  <p class="note">测试集上拿到的增量访问占全部增量的比例。只投前 10% 时，广告值得投放所需的“每次访问价值 / 每用户投放成本”门槛从 139 倍降到 18 倍。数据中没有成本字段，因此不计算 ROI。</p>
 </div></section>
 
 <section class="band" id="model"><div class="wrap">
-  <h2>Spotting buyers the moment a session starts</h2>
-  <p class="lede">The model sees only what is known at session start (channel, device, country, calendar) and the user's strictly earlier sessions. It trains on Nov 1 – Dec 20, tunes on the holiday weeks, and is tested once on January. Unit tests confirm that a session's own outcome can never reach its features.</p>
+  <h2>会话一开始，就能认出谁会购买</h2>
+  <p class="lede">模型只使用会话开始时已知的信息（渠道、设备、国家、日期）以及该用户更早会话中的行为。用 11 月 1 日至 12 月 20 日的数据训练，在节假日几周上调参，最后在 1 月数据上只测试一次。单元测试保证会话自身的结果绝不会进入它的特征。</p>
   <div class="rows" id="pr"></div>
-  <p class="note">PR-AUC on the January test set (purchase rate 0.97%); bootstrap 95% CI for LightGBM 0.059–0.078. The top 10% of sessions scored by LightGBM hold 55% of purchases, a 5.5× lift. A deliberately leaky variant that adds in-session funnel flags scores 0.722 (ROC 0.998): it shows what leakage looks like and is never deployable. Without "not recorded" sessions, ROC drops from 0.84 to 0.77 while PR-AUC holds.</p>
+  <p class="note">1 月测试集上的 PR-AUC（购买率 0.97%），LightGBM 的 bootstrap 95% 置信区间为 0.059–0.078。模型打分最高的 10% 会话包含 55% 的购买，是平均水平的 5.5 倍。另有一个故意加入会话内漏斗行为的“泄漏模型”，PR-AUC 达到 0.722（ROC 0.998），它只用来演示泄漏造成的假高分，不能上线。去掉来源未记录的会话后，ROC 从 0.84 降到 0.77，PR-AUC 不变。</p>
 </div></section>
 
 <style>
@@ -149,12 +151,12 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 .recs span{font-size:15px;color:var(--soft)}
 </style>
 <section class="band" id="next"><div class="wrap">
-  <h2>What I would tell the growth team</h2>
+  <h2>我会给增长团队的建议</h2>
   <div class="recs">
-    <div><b>Concentrate ad spend</b><span>Serve the top 10–30% by predicted uplift and keep a 10–15% random holdout to keep measuring.</span></div>
-    <div><b>Fix discovery before checkout</b><span>Test home, search and recommendation slots against product-view rate.</span></div>
-    <div><b>Win back 695 at-risk buyers</b><span>They hold 32.6% of revenue. Hold out 20% to measure 30-day repurchase.</span></div>
-    <div><b>Repair attribution</b><span>Exclude the store's own domain as a referrer, and judge holiday acquisition on retention, not new-user counts.</span></div>
+    <div><b>集中投放广告</b><span>只投预测 uplift 最高的 10–30% 用户，同时保留 10–15% 的随机对照组持续测量。</span></div>
+    <div><b>先改善商品发现，再优化结账</b><span>测试首页、搜索和推荐位，主要指标看商品页浏览率。</span></div>
+    <div><b>召回 695 位即将流失的高价值买家</b><span>他们贡献 32.6% 的收入。留出 20% 作对照，比较 30 天回购率。</span></div>
+    <div><b>修复渠道归因</b><span>把商店自身域名排除出引荐来源；评价节日季拉新要看留存，而不是新用户数量。</span></div>
   </div>
 </div></section>
 
@@ -163,9 +165,9 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 .meta h3{font-size:15px;margin:0 0 6px}.meta p{color:var(--soft)}
 </style>
 <footer class="band" id="data"><div class="wrap meta">
-  <div><h3>Data</h3><p><a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset">GA4 obfuscated sample ecommerce</a>, BigQuery Public Datasets; obfuscated, with placeholder values. <a href="https://ailab.criteo.com/criteo-uplift-prediction-dataset/">Criteo Uplift Prediction Dataset</a> (CC BY-NC-SA 4.0): Diemert, Betlei, Renaudin &amp; Amini, AdKDD @ KDD 2018; 10% sample. The two are never joined.</p></div>
-  <div><h3>Stack</h3><p>BigQuery SQL (CTEs, window functions, ARRAY_AGG/UNNEST, UDFs) · Power BI and DAX · Python: pandas, SciPy, statsmodels, scikit-learn, LightGBM, scikit-uplift · pytest.</p></div>
-  <div><h3>Limits</h3><p>No cost or margin data, so no ROI. Criteo features are anonymized. GA4 product IDs in view and purchase events barely overlap, so product-level conversion is not reported. Nothing here was tested live.</p></div>
+  <div><h3>数据</h3><p><a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset">GA4 电商混淆样本</a>，来自 BigQuery 公共数据集，经过混淆且含占位值。<a href="https://ailab.criteo.com/criteo-uplift-prediction-dataset/">Criteo Uplift Prediction Dataset</a>（CC BY-NC-SA 4.0）：Diemert, Betlei, Renaudin &amp; Amini, AdKDD @ KDD 2018，使用 10% 样本。两份数据从未关联。</p></div>
+  <div><h3>技术栈</h3><p>BigQuery SQL（CTE、窗口函数、ARRAY_AGG/UNNEST、UDF）· Power BI 与 DAX · Python：pandas、SciPy、statsmodels、scikit-learn、LightGBM、scikit-uplift · pytest。</p></div>
+  <div><h3>局限</h3><p>没有成本和毛利数据，因此不计算 ROI。Criteo 特征已匿名化。GA4 浏览和购买事件中的商品 ID 几乎对不上，因此不报告商品级转化率。所有结论均未经过真实上线验证。</p></div>
 </div></footer>
 
 <script>
@@ -177,47 +179,47 @@ const dec=[5.94,0.86,0.30,0.24,0.12,-0.03,0.00,0.04,0.04,0.02];
 $('mass').innerHTML=dec.map((v,i)=>`<div style="height:${Math.max(v,0)/dec[0]*88}%">${i===0?'<span>+5.9 pp</span>':''}</div>`).join('');
 
 $('figs').innerHTML=[
- ['4.30M','GA4 events modeled into 4 facts and 6 dimensions'],
- ['35','automated data tests: 32 pass, 3 documented warnings, 0 fail'],
- ['+0.72 pp','causal effect of ads on visits (AIPW, 95% CI 0.63–0.80)'],
- ['84%','of incremental visits from the top 10% of users'],
- ['5.5×','purchase lift in the top 10% of scored sessions']
+ ['4.30M','条 GA4 事件，建成 4 张事实表和 6 张维度表'],
+ ['35','项自动化数据测试：32 项通过、3 项预警（已记录）、0 项失败'],
+ ['+0.72 pp','广告对访问率的因果效应（AIPW，95% 置信区间 0.63–0.80）'],
+ ['84%','的增量访问来自前 10% 的用户'],
+ ['5.5×','得分前 10% 会话的购买率提升倍数']
 ].map(([n,t])=>`<div><div class="big">${n}</div><p>${t}</p></div>`).join('');
 
 $('flow').innerHTML=[
- ['Raw events','4,295,584 GA4 events, nested'],
- ['Staging','stg_events · 3,509,655 item rows'],
- ['Facts','360,129 sessions · 4,466 orders · 13,228 order items'],
- ['Dimensions','270,154 users · 1,393 products · 246 channels'],
- ['Tests','PK, FK, not-null, source reconciliation'],
- ['Power BI','10 tables · ~50 DAX measures · 4 pages']
+ ['原始事件','4,295,584 条 GA4 嵌套事件'],
+ ['清洗层','stg_events · 3,509,655 行商品明细'],
+ ['事实表','360,129 个会话 · 4,466 笔订单 · 13,228 行订单商品'],
+ ['维度表','270,154 个用户 · 1,393 个商品 · 246 个渠道'],
+ ['数据测试','主键、外键、非空、与源表对账'],
+ ['Power BI','10 张表 · 约 50 个 DAX 度量值 · 4 页报表']
 ].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 
-const fun=[['Sessions',360129],['Viewed product',77020],['Added to cart',15188],['Began checkout',11106],['Payment info',6815],['Purchased',4848]];
+const fun=[['会话',360129],['浏览商品',77020],['加购',15188],['开始结账',11106],['填写支付',6815],['购买',4848]];
 $('funnel').innerHTML=fun.map(([s,n],i)=>`<div class="row"><span>${s}</span><div class="bar${i===1?' a':''}" style="width:${Math.max(n/fun[0][1]*100,.6)}%"></div><em>${n.toLocaleString('en-US')} · ${pct(n/fun[0][1])}</em></div>`).join('');
 
-const ch=[['Referral',3.89,3.66,4.12],['Self-referral',2.53,2.40,2.66],['Organic search',1.61,1.54,1.69],['Obfuscated',1.00,0.90,1.12],['Direct',0.81,0.72,0.91],['Paid search',0.61,0.46,0.81],['Affiliates',0.15,0.04,0.55]];
+const ch=[['外部推荐',3.89,3.66,4.12],['自引荐',2.53,2.40,2.66],['自然搜索',1.61,1.54,1.69],['被混淆',1.00,0.90,1.12],['直接访问',0.81,0.72,0.91],['付费搜索',0.61,0.46,0.81],['联盟推广',0.15,0.04,0.55]];
 const cmax=4.5;
-$('chan').innerHTML=ch.map(([s,v,l,h],i)=>`<div class="row"><span>${s}</span><div class="rng${i===0||s==='Paid search'?' a':''}"><i style="left:${l/cmax*100}%;width:${(h-l)/cmax*100}%"></i><b style="left:${v/cmax*100}%"></b></div><em>${v.toFixed(2)}%</em></div>`).join('');
+$('chan').innerHTML=ch.map(([s,v,l,h],i)=>`<div class="row"><span>${s}</span><div class="rng${i===0||s==='付费搜索'?' a':''}"><i style="left:${l/cmax*100}%;width:${(h-l)/cmax*100}%"></i><b style="left:${v/cmax*100}%"></b></div><em>${v.toFixed(2)}%</em></div>`).join('');
 
-const rfm=[['At risk, high value',18.7,32.6],['New, high value',11.9,18.3],['Hibernating',34.8,15.0],['Loyal, lapsing',6.5,14.0],['Champions',5.4,10.8],['New, low value',22.7,9.4]];
+const rfm=[['高价值、即将流失',18.7,32.6],['新客、高价值',11.9,18.3],['沉睡',34.8,15.0],['忠诚、正在流失',6.5,14.0],['核心客户',5.4,10.8],['新客、低价值',22.7,9.4]];
 $('rfm').innerHTML=rfm.map(([s,b,r],i)=>`<div class="row"><span>${s}</span><div class="pair"><div style="width:${b/35*100}%;background:var(--mute)"></div><div style="width:${r/35*100}%;background:var(--acc);opacity:${i===0?1:.45}"></div></div><em>${b.toFixed(1)}% · ${r.toFixed(1)}%</em></div>`).join('');
 
-const est=[['Naive difference',1.03,0.94,1.13],['OLS, all covariates',0.69,0.61,0.77],['Propensity deciles',0.85,null,null],['AIPW (primary)',0.72,0.63,0.80]];
+const est=[['直接相减',1.03,0.94,1.13],['OLS 协变量调整',0.69,0.61,0.77],['倾向得分十分位分层',0.85,null,null],['AIPW（主结论）',0.72,0.63,0.80]];
 const emax=1.3;
 $('est').innerHTML=est.map(([s,v,l,h],i)=>`<div class="row"><span>${s}</span><div class="rng${i===3?' a':''}">${l===null?'':`<i style="left:${l/emax*100}%;width:${(h-l)/emax*100}%"></i>`}<b style="left:${v/emax*100}%"></b></div><em>+${v.toFixed(2)} pp${l===null?'':` [${l.toFixed(2)}, ${h.toFixed(2)}]`}</em></div>`).join('');
 
 $('exfigs').innerHTML=[
- ['0.127 pp','minimum detectable effect on visits (80% power); the observed effect is about 8× larger'],
- ['3.6%','of the treated group was actually exposed to an ad'],
- ['+20.3 pp','visit effect of actual exposure (IV / CACE, AIPW-adjusted)'],
- ['41.5% vs 3.5%','exposed vs unexposed visit rates: selection bias, not a causal effect']
+ ['0.127 pp','访问率的最小可检测效应（功效 80%），实际效应约为它的 8 倍'],
+ ['3.6%','的处理组用户真正看到了广告'],
+ ['+20.3 pp','真正看到广告对访问率的效应（工具变量 / CACE，AIPW 修正）'],
+ ['41.5% 对 3.5%','看到与没看到广告的人的访问率：这是选择偏差，不是因果效应']
 ].map(([n,t])=>`<div><div class="big" style="font-size:clamp(30px,3.6vw,44px)">${n}</div><p>${t}</p></div>`).join('');
 
-const cap=[['Top 10%',10,84],['Top 20%',20,97],['Top 30%',30,99]];
+const cap=[['前 10%',10,84],['前 20%',20,97],['前 30%',30,99]];
 $('capture').innerHTML=cap.map(([s,r,u])=>`<div class="row"><span>${s}</span><div class="pair"><div style="width:${r}%;background:var(--mute)"></div><div style="width:${u}%;background:var(--acc)"></div></div><em>${r}% · ${u}%</em></div>`).join('');
 
-const pr=[['Prevalence',0.0097,0],['Logistic regression',0.030,0],['LightGBM, start-of-session',0.067,1]];
+const pr=[['随机（购买率）',0.0097,0],['逻辑回归',0.030,0],['LightGBM（会话开始时）',0.067,1]];
 $('pr').innerHTML=pr.map(([s,v,a])=>`<div class="row"><span>${s}</span><div class="bar${a?' a':''}" style="width:${v/0.07*100}%"></div><em>${v.toFixed(3)}</em></div>`).join('');
 }
 </script>
