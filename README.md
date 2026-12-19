@@ -2,6 +2,8 @@
 
 **English** · [中文](README.zh-CN.md)
 
+> Independent research project built on official public datasets (Google Merchandise Store GA4 sample published by Google; Criteo Uplift Prediction Dataset by Criteo AI Lab). No employment, commercial or partnership relationship with Google or Criteo, and not endorsed by either.
+
 An end-to-end analytics portfolio project on two real public datasets, built for **Business / Data / Growth Analyst** roles.
 SQL data modeling in BigQuery, a Power BI semantic model, causal inference on a 1.4M-user ad experiment, and a leakage-safe conversion model.
 

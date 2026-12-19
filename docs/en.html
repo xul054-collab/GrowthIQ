@@ -29,10 +29,12 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:end;padding:clamp(32px,6vw,80px) 0 0 max(5vw,16px);min-height:min(88vh,760px)}
-.hero h1{font-size:clamp(40px,6.4vw,84px);margin:14px 0 18px}
+.hero h1{font-size:clamp(36px,5vw,68px);margin:14px 0 18px}
 .kick{font-weight:600;font-size:15px}
 .hero .lede{max-width:46ch}
-.by{font-size:14px;color:var(--soft);margin:18px 0 clamp(24px,4vw,56px)}
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin:20px 0 4px;max-width:620px}.src>div{border-top:2px solid var(--ink);padding-top:10px}.src b{display:block;font-size:15px}.src .n{font:800 clamp(26px,2.6vw,34px)/1.1 "Sofia Sans Condensed","Noto Sans SC",sans-serif;color:var(--acc);margin:4px 0 2px}.src span{display:block;font-size:13px;color:var(--soft);line-height:1.45}.indep{font-size:13px;color:var(--soft);max-width:620px;margin:10px 0 0}
+
+.by{font-size:14px;color:var(--soft);margin:14px 0 clamp(24px,4vw,48px)}
 .mass{display:flex;align-items:flex-end;gap:clamp(4px,.8vw,10px);height:clamp(300px,62vh,560px);padding-right:0}
 .mass div{flex:1;background:var(--acc);position:relative;min-height:3px}
 .mass div:not(:first-child){opacity:.28}
@@ -44,7 +46,12 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
   <div>
     <div class="kick">GrowthIQ · user growth &amp; marketing experiment analytics</div>
     <h1>Ads work, but 10% of users carry 84% of the lift</h1>
-    <p class="lede">An end-to-end analysis of two real public datasets: 4.3 million GA4 e-commerce events modeled in BigQuery, and a 1.4-million-user randomized ad experiment from Criteo. SQL, Power BI and Python, with every number reproducible from the code.</p>
+    <p class="lede">An end-to-end analysis of two real, public datasets: BigQuery SQL modeling, Power BI, and Python causal inference and machine learning, with every number reproducible from the code.</p>
+    <div class="src">
+      <div><b>Google Merchandise Store</b><div class="n">4.3M events</div><span>GA4 e-commerce behavior events · 360K sessions · 270K users · Nov 2020 – Jan 2021. Public BigQuery dataset published by Google (GA4 obfuscated sample).</span><span>Use cases: conversion funnel, channel quality, retention and repeat purchase, RFM, purchase prediction</span></div>
+      <div><b>Criteo AI Lab</b><div class="n">1.4M users</div><span>Randomized ad-incrementality sample (85% treated / 15% holdout), 10% sample of the Criteo Uplift Prediction Dataset, CC BY-NC-SA 4.0.</span><span>Use cases: A/B testing, causal ad effect, uplift targeting</span></div>
+    </div>
+    <p class="indep">An independent research project built on official public datasets. It has no employment, commercial or partnership relationship with Google or Criteo and is not endorsed by either. The two datasets are analyzed separately and never joined.</p>
     <div class="by">Xuanyu Liu · UC San Diego · December 2026 · <a href="https://github.com/xul054-collab/GrowthIQ">Code on GitHub</a></div>
   </div>
   <figure style="margin:0">
