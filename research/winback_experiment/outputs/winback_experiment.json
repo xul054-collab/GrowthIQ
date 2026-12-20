@@ -1,0 +1,33 @@
+{
+ "params(simulated)": {
+  "p_holdout": 0.04,
+  "p_treat_A": 0.044,
+  "delta_B_minus_A_pp": 0.2,
+  "alpha": 0.05,
+  "power": 0.8,
+  "daily_eligible": 200000
+ },
+ "holdout_10pct": {
+  "within_holdout": 21919,
+  "within_users_per_strategy": 219190,
+  "between_users_per_strategy": 1694373,
+  "between_total": 3388746,
+  "enrol_days": 17,
+  "simulated_power": 0.807
+ },
+ "holdout_20pct": {
+  "within_holdout": 24659,
+  "within_users_per_strategy": 123295,
+  "between_users_per_strategy": 964304,
+  "between_total": 1928608,
+  "enrol_days": 10,
+  "simulated_power": 0.811
+ },
+ "bootstrap_demo_holdout20": {
+  "point_per_1000_touches": 1.043,
+  "ci95": [
+   -0.354,
+   2.499
+  ]
+ }
+}
