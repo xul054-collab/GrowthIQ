@@ -86,3 +86,6 @@ GA4：创建免费的 BigQuery Sandbox 项目，按顺序运行 `sql/bigquery/mo
 
 ---
 作者：Xuanyu Liu · 加州大学圣地亚哥分校
+
+## 独立研究：AI 订阅商业化
+[`research/ai_monetization/`](research/ai_monetization) 是一项独立的单位经济与实验设计研究（参数均为假设，不是任何公司的数据），与本项目的 GA4、Criteo 数据无关。

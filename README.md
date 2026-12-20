@@ -88,3 +88,6 @@ No cost / margin data (no ROI); Criteo features are anonymized (scores, not pers
 
 ---
 Author: Xuanyu Liu · UC San Diego
+
+## Separate study: AI subscription monetization
+[`research/ai_monetization/`](research/ai_monetization) holds an independent, assumption-based unit-economics and experiment-design study (simulated parameters, not company data). It does not use the GA4 or Criteo data.
