@@ -1,0 +1,12 @@
+{
+ "baseline": 0.02,
+ "rel_lift": 0.1,
+ "ratio": "9:1",
+ "holdout_per_arm": 44799,
+ "users_per_arm": 447990,
+ "total_users": 895980,
+ "daily_eligible": 400000,
+ "enrol_days": 3,
+ "holdout_per_arm_5pct": 175089,
+ "users_per_arm_5pct": 1750890
+}
