@@ -1,12 +1,33 @@
 {
- "baseline": 0.02,
- "rel_lift": 0.1,
- "ratio": "9:1",
- "holdout_per_arm": 44799,
- "users_per_arm": 447990,
- "total_users": 895980,
- "daily_eligible": 400000,
- "enrol_days": 3,
- "holdout_per_arm_5pct": 175089,
- "users_per_arm_5pct": 1750890
+ "params(simulated)": {
+  "p_holdout": 0.02,
+  "p_treat_A": 0.022,
+  "delta_B_minus_A_pp": 0.1,
+  "alpha": 0.05,
+  "power": 0.8,
+  "daily_eligible": 400000
+ },
+ "holdout_10pct": {
+  "within_holdout": 44799,
+  "within_users_per_strategy": 447990,
+  "between_users_per_strategy": 3460371,
+  "between_total": 6920742,
+  "enrol_days": 18,
+  "simulated_power": 0.81025
+ },
+ "holdout_20pct": {
+  "within_holdout": 50399,
+  "within_users_per_strategy": 251995,
+  "between_users_per_strategy": 1969942,
+  "between_total": 3939884,
+  "enrol_days": 10,
+  "simulated_power": 0.80375
+ },
+ "bootstrap_demo_holdout20": {
+  "point_per_1000_yuan": 0.817,
+  "ci95": [
+   -0.261,
+   1.905
+  ]
+ }
 }
