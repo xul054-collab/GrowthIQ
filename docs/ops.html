@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>策略运营作品集｜刘轩宇</title>
+<style>
+:root{--ink:#111;--soft:#5d5753;--line:#e4dfda;--acc:#ff4a1c;--bg:#fff;--card:#f7f4f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:40px 22px 64px}
+.kicker{color:var(--soft);font-size:14px}
+h1{font-size:34px;line-height:1.2;margin:6px 0 8px;font-weight:900}
+h2{font-size:22px;margin:44px 0 10px;padding-left:10px;border-left:5px solid var(--acc)}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:6px 0 10px}
+.meta{color:var(--soft);font-size:14px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+a{color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0}
+.stat{background:var(--card);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:28px;line-height:1.2;color:var(--acc)}
+.stat span{font-size:13.5px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0 14px}
+th{background:var(--card);text-align:left;padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.box{background:var(--card);border-radius:10px;padding:14px 18px;margin:12px 0}
+.box ol,.box ul{margin:4px 0;padding-left:20px}
+.note{font-size:13.5px;color:var(--soft)}
+figure{margin:14px 0}
+figure img{width:100%;border:1px solid var(--line);border-radius:8px}
+figcaption{font-size:13px;color:var(--soft);margin-top:4px}
+.tag{display:inline-block;font-size:12.5px;background:#ffe6de;color:#b3300c;border-radius:4px;padding:1px 7px;margin-right:6px}
+</style>
+</head>
+<body>
+<main>
+
+<div class="kicker">作品集｜应聘岗位：策略运营（海外广告投放方向）</div>
+<h1>用数据判断广告“到底有没有用”，再决定钱投给谁</h1>
+<div class="meta">刘轩宇｜加州大学圣地亚哥分校 经济学学士（2027年3月毕业）｜xul035@126.com<br>
+完整报告：<a href="index.html">GrowthIQ 增长分析</a>｜代码：<a href="https://github.com/xul054-collab/GrowthIQ">github.com/xul054-collab/GrowthIQ</a>｜海外市场研究：<a href="https://xul054-collab.github.io/XiaomiEV-EU-Entry/">小米汽车欧洲市场进入评估</a></div>
+
+<p style="margin-top:18px">这一页把我的项目按岗位职责重新整理。核心项目 GrowthIQ 使用两份公开数据：Criteo 约 140 万用户的随机广告实验，以及 Google 官方商城约 430 万条 GA4 电商事件。我用它们模拟了投放运营的完整闭环：<b>评估投放效果 → 漏斗复盘 → 制定下一轮预算 → 沉淀方法</b>。</p>
+
+<div class="stats">
+<div class="stat"><b>+0.72 pp</b><span>广告带来的真实访问率提升（95%置信区间 0.63–0.80）</span></div>
+<div class="stat"><b>5.7×</b><span>只投增量最高的 10% 用户时，单位人群带来的增量访问是全量投放的倍数</span></div>
+<div class="stat"><b>21.4%</b><span>会话中浏览了商品的比例，最大流失在漏斗第一步</span></div>
+<div class="stat"><b>0.61%</b><span>付费搜索渠道的会话转化率，在主要渠道中最低</span></div>
+</div>
+
+<h2>岗位要求与我的对应经历</h2>
+<table>
+<tr><th style="width:36%">JD 要求</th><th>对应经历</th></tr>
+<tr><td>监控投放数据，提出并执行优化建议</td><td>第 1 节：先排查实验分流异常，再估计真实增量，并说明为什么“曝光用户 vs 未曝光用户”的直接对比会严重高估效果</td></tr>
+<tr><td>基于数据漏斗分析，输出复盘报告</td><td>第 2 节：开放漏斗与严格顺序漏斗、分渠道转化率与单会话收入</td></tr>
+<tr><td>参与下一轮预算方案</td><td>第 3 节：用增量模型给人群排序，提出“预算优先投给高增量人群，并保留对照组”的方案</td></tr>
+<tr><td>沉淀方法论，推动知识共享</td><td>第 4 节：自动化数据质检、文档化的数据字典，以及可复用的复盘清单</td></tr>
+<tr><td>拥抱 AI，熟练使用 AI 工具</td><td>用 Claude、Codex 辅助写代码、调试和生成文档；所有结论由我复核，并用测试脚本验证</td></tr>
+<tr><td>Excel / 可视化工具 / SQL 复杂查询</td><td>BigQuery SQL 星型建模（4 张事实表、6 张维度表）；Power BI 看板（微软 PL-300 认证）；Excel</td></tr>
+<tr><td>英语可用于工作</td><td>美国本科在读；海外市场研究直接使用欧洲官方英文、德文资料</td></tr>
+</table>
+
+<h2>1. 投放效果评估：广告到底带来了多少增量</h2>
+<p><span class="tag">Python</span><span class="tag">A/B 测试</span><span class="tag">因果推断</span></p>
+<p><b>场景：</b>Criteo 公开了一份约 140 万用户的随机广告实验，85% 的用户分到投放组，15% 分到对照组。这相当于一个广告账户的“投放组 vs 不投组”数据。</p>
+<div class="box"><ol>
+<li><b>先查数据是否可信。</b>投放组实际占比 85.0%，与设计一致（SRM 检验 p = 0.998）。但倾向得分模型能微弱区分两组（AUC 0.509），原因是这份数据拼接了多个实验。所以不能直接用原始差值。</li>
+<li><b>再估真实增量。</b>原始差值是 +1.03 个百分点，用交叉拟合的双重稳健方法（AIPW）校正后是 <b>+0.72 个百分点</b>（95% 置信区间 0.63–0.80），相当于对照组访问率的约 19%。不校正会把效果高估约 43%。</li>
+<li><b>指出常见的归因误区。</b>投放组里只有约 3.6% 的用户真正看到了广告。如果直接比较“看到的人”和“没看到的人”，访问率是 41.5% 对 3.5%，看起来提升了十倍以上。但看到广告的人本来就是竞价系统挑出来的高意向用户，这个对比严重高估了广告效果。</li>
+</ol></div>
+<p class="note">运营含义：给客户汇报投放效果时，应优先使用“投放组 vs 对照组”的增量口径，而不是平台默认的曝光归因口径。</p>
+
+<h2>2. 漏斗复盘：问题出在哪一步、哪个渠道</h2>
+<p><span class="tag">BigQuery SQL</span><span class="tag">漏斗分析</span><span class="tag">Power BI</span></p>
+<p>Google 官方商城 2020 年 11 月至 2021 年 1 月的 GA4 数据，约 36 万个会话：</p>
+<table>
+<tr><th>漏斗步骤</th><th>会话数</th><th>占起点比例</th><th>上一步转化率</th></tr>
+<tr><td>进入网站</td><td>360,129</td><td>100%</td><td>—</td></tr>
+<tr><td>浏览商品</td><td>77,020</td><td>21.4%</td><td>21.4%</td></tr>
+<tr><td>加入购物车</td><td>15,167</td><td>4.2%</td><td>19.7%</td></tr>
+<tr><td>开始结账</td><td>5,416</td><td>1.5%</td><td>35.7%</td></tr>
+<tr><td>填写支付信息</td><td>3,831</td><td>1.1%</td><td>70.7%</td></tr>
+<tr><td>完成购买</td><td>2,834</td><td>0.79%</td><td>74.0%</td></tr>
+</table>
+<p>流失最大的是前两步：近八成会话没有浏览任何商品，浏览后又有约八成没有加购。结账之后的转化率在 70% 以上，说明问题主要在流量质量和商品吸引力，而不是支付环节。</p>
+<h3>分渠道复盘（节选）</h3>
+<table>
+<tr><th>渠道</th><th>会话数</th><th>会话转化率（95%置信区间）</th><th>单会话收入</th></tr>
+<tr><td>Referral（外部引荐）</td><td>27,290</td><td>3.89%（3.66–4.12%）</td><td>$2.47</td></tr>
+<tr><td>Self-referral</td><td>56,491</td><td>2.53%（2.40–2.66%）</td><td>$1.75</td></tr>
+<tr><td>Organic Search（自然搜索）</td><td>103,039</td><td>1.61%（1.54–1.69%）</td><td>$0.96</td></tr>
+<tr><td>Paid Search（付费搜索）</td><td>7,672</td><td>0.61%（0.46–0.81%）</td><td>$0.39</td></tr>
+</table>
+<p><b>复盘结论：</b>付费搜索带来的会话中，转化率和单会话收入都排在主要渠道末位，置信区间与表中其他渠道都不重叠。下一轮建议先检查付费搜索的关键词和落地页，并做小预算对照测试，再决定是否继续加投。</p>
+<figure><img src="img/powerbi/02_conversion_funnel.png" alt="Power BI 转化漏斗看板"><figcaption>Power BI 看板：转化漏斗页</figcaption></figure>
+<p class="note">数据说明：Google 公开的这份样本经过混淆处理，部分来源字段缺失，结论用于演示分析方法。</p>
+
+<h2>3. 下一轮预算：钱应该投给谁</h2>
+<p><span class="tag">Uplift 模型</span><span class="tag">预算分配</span></p>
+<p>“谁会访问”不等于“谁因为广告才访问”。我比较了 S-learner、T-learner 和类别转换 3 种增量模型，在独立测试集上按预测增量给用户排序：</p>
+<table>
+<tr><th>只投放预测增量最高的…</th><th>该人群的真实增量</th><th>占全部增量访问的比例</th></tr>
+<tr><td>前 10% 用户</td><td>+5.9 个百分点</td><td>57%（直接观测）／84%（IPW 校正）</td></tr>
+<tr><td>前 30% 用户</td><td>+3.0 个百分点</td><td>86%（直接观测）</td></tr>
+<tr><td>全部用户</td><td>+1.0 个百分点</td><td>100%</td></tr>
+</table>
+<div class="box"><b>预算建议</b><ul>
+<li>假设成本与覆盖人数成正比，只投前 10% 的用户，单位人群带来的增量访问约为全量投放的 <b>5.7 倍</b>（5.9 ÷ 1.0）。</li>
+<li>第一轮先把预算集中在前 10%–30% 的高增量人群，同时<b>保留一个随机对照组</b>，用来验证模型排序在真实投放中是否仍然有效。</li>
+<li>每轮复盘看三个数：增量访问、单位增量成本、对照组与投放组的差值。如果差值缩小，就重新训练模型或调整人群。</li>
+</ul></div>
+
+<h2>4. 方法沉淀：让分析可复用、可交接</h2>
+<div class="box"><ul>
+<li><b>自动化质检：</b>在数据模型和每张图表之间设置 35 项自动化测试，指标口径变化时能第一时间发现。</li>
+<li><b>文档化：</b>数据字典、星型模型说明、代码讲解和实验说明都写成文档放在仓库里，别人可以按文档复现全部结果。</li>
+<li><b>复盘清单：</b>① 先查分流和样本是否异常；② 用增量口径而不是曝光归因；③ 拆漏斗定位流失环节；④ 分渠道看转化率和单会话收入；⑤ 给出下一轮预算方案，并保留对照组。</li>
+<li><b>AI 提效：</b>用 Claude、Codex 加快写代码和写文档；统计结论由我复核，关键数字用测试脚本校验。</li>
+</ul></div>
+
+<h2>补充：海外市场研究</h2>
+<p><a href="https://xul054-collab.github.io/XiaomiEV-EU-Entry/">小米汽车欧洲市场进入评估</a>：基于 ACEA、德国交通管理局（KBA）和欧盟委员会的英文、德文公开资料，用 SQL 和 Python 分析德国、瑞典、西班牙、意大利四国的纯电市场、补贴与关税，并做了竞品定价和销量情景预测。这个项目体现了我阅读海外一手资料、独立完成完整报告的能力。</p>
+
+<p class="note" style="margin-top:36px">技能：SQL（BigQuery / SQLite）、Python（Pandas、LightGBM）、Power BI（PL-300 认证）、Excel、Stata；英语可作为工作语言。</p>
+</main>
+</body>
+</html>
